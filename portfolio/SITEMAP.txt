@@ -1,0 +1,11 @@
+TASTE AVENUE WEBSITE SITEMAP
+
+HOME
+ ├── ABOUT US
+ ├── MENU
+ ├── RESERVATION
+ ├── GALLERY
+ └── CONTACT
+
+Primary journey: Home → Menu → Reservation → Form validation → Confirmation
+Secondary journey: Home → Contact → Contact form → Confirmation
