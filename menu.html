@@ -1,7 +1,1106 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Taste Avenue restaurant — good food, warm hospitality and memorable dining in Goderich, Freetown."><title>Menu | Taste Avenue</title><link rel="stylesheet" href="css/style.css"></head><body><header class="header"><div class="container nav"><a class="brand" href="index.html">
-    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html" class="">Home</a><a href="about.html" class="">About Us</a><a href="menu.html" class="active">Menu</a><a href="reservation.html" class="">Reservation</a><a href="gallery.html" class="">Gallery</a><a href="contact.html" class="">Contact</a><a class="nav-book" href="reservation.html">Book a Table</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="crumb">Home / Menu</div><span class="eyebrow">Our menu</span><h1>Delicious Choices, Unforgettable Taste</h1><p>Explore our menu of delicious meals, freshly prepared and served with care.</p></div></section><section class="section"><div class="container"><div class="filter-bar"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="starters">Starters</button><button class="filter" data-filter="mains">Main Courses</button><button class="filter" data-filter="desserts">Desserts</button><button class="filter" data-filter="drinks">Drinks</button></div><div class="menu-grid"><article class="menu-item" data-category="mains"><img src="images/fried-rice.jpg" alt="Chicken Fried Rice"><div><h3>Chicken Fried Rice</h3><p>Seasoned rice with chicken and vegetables.</p></div><span class="price">Le 150</span></article><article class="menu-item" data-category="mains"><img src="images/burger.jpg" alt="Beef Burger"><div><h3>Beef Burger</h3><p>Juicy beef, fresh vegetables and sauce.</p></div><span class="price">Le 100</span></article><article class="menu-item" data-category="mains"><img src="images/pizza.jpg" alt="Cheese Pizza"><div><h3>Cheese Pizza</h3><p>Golden crust with rich cheese topping.</p></div><span class="price">Le 200</span></article><article class="menu-item" data-category="starters"><img src="images/fried-rice.jpg" alt="Chicken Wings"><div><h3>Chicken Wings</h3><p>Golden wings with house seasoning.</p></div><span class="price">Le 85</span></article><article class="menu-item" data-category="mains"><img src="images/fried-rice.jpg" alt="Grilled Chicken"><div><h3>Grilled Chicken</h3><p>Grilled chicken served with sides.</p></div><span class="price">Le 180</span></article><article class="menu-item" data-category="starters"><img src="images/pizza.jpg" alt="Sausage Roll"><div><h3>Sausage Roll</h3><p>A savoury bite to start your meal.</p></div><span class="price">Le 60</span></article><article class="menu-item" data-category="desserts"><img src="images/burger.jpg" alt="Chocolate Cake"><div><h3>Chocolate Cake</h3><p>Rich chocolate dessert slice.</p></div><span class="price">Le 75</span></article><article class="menu-item" data-category="desserts"><img src="images/pizza.jpg" alt="Strawberry Cheesecake"><div><h3>Strawberry Cheesecake</h3><p>Creamy cheesecake with berry flavour.</p></div><span class="price">Le 90</span></article><article class="menu-item" data-category="drinks"><img src="images/restaurant-hero.jpg" alt="Fresh Juice"><div><h3>Fresh Juice</h3><p>Refreshing seasonal fruit juice.</p></div><span class="price">Le 40</span></article><article class="menu-item" data-category="drinks"><img src="images/restaurant-interior.jpg" alt="Iced Coffee"><div><h3>Iced Coffee</h3><p>Chilled coffee served over ice.</p></div><span class="price">Le 55</span></article><article class="menu-item" data-category="mains"><img src="images/fried-rice.jpg" alt="Grilled Fish"><div><h3>Grilled Fish</h3><p>Seasoned fish with a choice of sides.</p></div><span class="price">Le 190</span></article><article class="menu-item" data-category="desserts"><img src="images/burger.jpg" alt="Vanilla Ice Cream"><div><h3>Vanilla Ice Cream</h3><p>A cool and creamy dessert.</p></div><span class="price">Le 50</span></article></div><p class="empty-state" hidden style="text-align:center;margin-top:20px">No menu items in this category.</p><p class="notice" style="margin-top:28px">Menu items and prices are sample content based on the supplied design. Confirm the restaurant's actual menu and currency before publishing.</p></div></section></main><footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html">
-    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><p style="margin-top:12px">Every Bite Tells A Story.<br>Good food and great moments shared together.</p></div><div><h3>Contact Us</h3><p>Phone: 078555189<br>Email: hello@tasteavenue.example<br>Location: Goderich, Freetown</p></div><div><h3>Follow Us</h3><div class="socials"><a href="#">f</a><a href="#">◎</a><a href="#">▶</a><a href="#">♪</a></div></div></div><div class="copyright">© 2026 Taste Avenue. All Rights Reserved.</div></div></footer><script src="js/main.js"></script></body></html>
+
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Taste Avenue restaurant — good food, warm hospitality and memorable dining in Goderich, Freetown.">
+<title>Menu | Taste Avenue</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ORDER SECTION */
+.order-section,
+.payment-section {
+    padding: 55px 0;
+}
+
+.order-section {
+    background: #f7f9fc;
+}
+
+.order-box,
+.payment-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.07);
+    margin-top: 20px;
+}
+
+.order-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-row h4 {
+    margin: 0 0 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button,
+.remove-item {
+    border: none;
+    cursor: pointer;
+    padding: 7px 12px;
+    border-radius: 5px;
+    background: #102b50;
+    color: white;
+}
+
+.remove-item {
+    background: #dc3545;
+}
+
+.order-total {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.action-btn {
+    background: #102b50;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.action-btn:hover {
+    background: #174578;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+    color: white;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.payment-option {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    text-align: center;
+    background: white;
+    font-weight: bold;
+}
+
+.payment-option:hover,
+.payment-option.selected {
+    border-color: #102b50;
+    background: #eef4ff;
+}
+
+.payment-form,
+.order-form {
+    display: none;
+    margin-top: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.success-screen {
+    display: none;
+    background: #e9f9ef;
+    border: 1px solid #a5dfb9;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.success-screen h2 {
+    color: #168344;
+}
+
+.sms-message {
+    background: #fff;
+    padding: 15px;
+    border-left: 4px solid #168344;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+.empty-order {
+    color: #777;
+    text-align: center;
+    padding: 20px;
+}
+
+.menu-item {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+.menu-item:focus-visible {
+    outline: 3px solid #174578;
+    outline-offset: 3px;
+}
+
+.item-hint {
+    color: #168344;
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.close-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+@media(max-width:650px) {
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .order-row {
+        grid-template-columns: 1fr;
+    }
+
+    .order-total {
+        text-align: left;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="container nav">
+
+<a class="brand" href="index.html">
+<img src="images/taste avenue logo.png"
+alt="Taste Avenue Logo" class="brand-logo">
+TASTE AVENUE
+</a>
+
+<button class="menu-toggle"
+aria-label="Toggle navigation"
+aria-expanded="false">☰</button>
+
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="menu.html" class="active">Menu</a>
+<a href="reservation.html">Reservation</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a class="nav-book" href="reservation.html">Book a Table</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- MENU HERO -->
+<section class="page-hero">
+<div class="container">
+<div class="crumb">Home / Menu</div>
+<span class="eyebrow">Our menu</span>
+<h1>Delicious Choices, Unforgettable Taste</h1>
+<p>Explore our menu of delicious meals, freshly prepared and served with care.</p>
+</div>
+</section>
+
+<!-- MENU ITEMS -->
+<section class="section">
+<div class="container">
+
+<div class="filter-bar">
+<button class="filter active" data-filter="all">All</button>
+<button class="filter" data-filter="starters">Starters</button>
+<button class="filter" data-filter="mains">Main Courses</button>
+<button class="filter" data-filter="desserts">Desserts</button>
+<button class="filter" data-filter="drinks">Drinks</button>
+</div>
+
+<div class="menu-grid">
+
+<article class="menu-item" data-category="mains" tabindex="0" role="button" aria-label="Add Chicken Fried Rice to order" data-name="Chicken Fried Rice" data-price="150">
+<img src="images/fried-rice.jpg" alt="Chicken Fried Rice">
+<div>
+<h3>Chicken Fried Rice</h3>
+<p>Seasoned rice with chicken and vegetables.</p>
+</div>
+<span class="price">Le 150</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="mains" tabindex="0" role="button" aria-label="Add Beef Burger to order" data-name="Beef Burger" data-price="100">
+<img src="images/burger.jpg" alt="Beef Burger">
+<div>
+<h3>Beef Burger</h3>
+<p>Juicy beef, fresh vegetables and sauce.</p>
+</div>
+<span class="price">Le 100</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="mains" tabindex="0" role="button" aria-label="Add Cheese Pizza to order" data-name="Cheese Pizza" data-price="200">
+<img src="images/pizza.jpg" alt="Cheese Pizza">
+<div>
+<h3>Cheese Pizza</h3>
+<p>Golden crust with rich cheese topping.</p>
+</div>
+<span class="price">Le 200</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="starters" tabindex="0" role="button" aria-label="Add Chicken Wings to order" data-name="Chicken Wings" data-price="85">
+<img src="images/fried-rice.jpg" alt="Chicken Wings">
+<div>
+<h3>Chicken Wings</h3>
+<p>Golden wings with house seasoning.</p>
+</div>
+<span class="price">Le 85</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="mains" tabindex="0" role="button" aria-label="Add Grilled Chicken to order" data-name="Grilled Chicken" data-price="180">
+<img src="images/fried-rice.jpg" alt="Grilled Chicken">
+<div>
+<h3>Grilled Chicken</h3>
+<p>Grilled chicken served with sides.</p>
+</div>
+<span class="price">Le 180</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="starters" tabindex="0" role="button" aria-label="Add Sausage Roll to order" data-name="Sausage Roll" data-price="60">
+<img src="images/pizza.jpg" alt="Sausage Roll">
+<div>
+<h3>Sausage Roll</h3>
+<p>A savoury bite to start your meal.</p>
+</div>
+<span class="price">Le 60</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="desserts" tabindex="0" role="button" aria-label="Add Chocolate Cake to order" data-name="Chocolate Cake" data-price="75">
+<img src="images/burger.jpg" alt="Chocolate Cake">
+<div>
+<h3>Chocolate Cake</h3>
+<p>Rich chocolate dessert slice.</p>
+</div>
+<span class="price">Le 75</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="desserts" tabindex="0" role="button" aria-label="Add Strawberry Cheesecake to order" data-name="Strawberry Cheesecake" data-price="90">
+<img src="images/pizza.jpg" alt="Strawberry Cheesecake">
+<div>
+<h3>Strawberry Cheesecake</h3>
+<p>Creamy cheesecake with berry flavour.</p>
+</div>
+<span class="price">Le 90</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="drinks" tabindex="0" role="button" aria-label="Add Fresh Juice to order" data-name="Fresh Juice" data-price="40">
+<img src="images/restaurant-hero.jpg" alt="Fresh Juice">
+<div>
+<h3>Fresh Juice</h3>
+<p>Refreshing seasonal fruit juice.</p>
+</div>
+<span class="price">Le 40</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="drinks" tabindex="0" role="button" aria-label="Add Iced Coffee to order" data-name="Iced Coffee" data-price="55">
+<img src="images/restaurant-interior.jpg" alt="Iced Coffee">
+<div>
+<h3>Iced Coffee</h3>
+<p>Chilled coffee served over ice.</p>
+</div>
+<span class="price">Le 55</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="mains" tabindex="0" role="button" aria-label="Add Grilled Fish to order" data-name="Grilled Fish" data-price="190">
+<img src="images/fried-rice.jpg" alt="Grilled Fish">
+<div>
+<h3>Grilled Fish</h3>
+<p>Seasoned fish with a choice of sides.</p>
+</div>
+<span class="price">Le 190</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+<article class="menu-item" data-category="desserts" tabindex="0" role="button" aria-label="Add Vanilla Ice Cream to order" data-name="Vanilla Ice Cream" data-price="50">
+<img src="images/burger.jpg" alt="Vanilla Ice Cream">
+<div>
+<h3>Vanilla Ice Cream</h3>
+<p>A cool and creamy dessert.</p>
+</div>
+<span class="price">Le 50</span>
+<p class="item-hint">+ Add to Order</p>
+</article>
+
+</div>
+
+<p class="empty-state" hidden style="text-align:center;margin-top:20px">
+No menu items in this category.
+</p>
+
+<p class="notice" style="margin-top:28px">
+Menu items and prices are sample content. Confirm actual menu prices before publishing.
+</p>
+
+</div>
+</section>
+
+<!-- ORDERED ITEM SECTION -->
+<section class="order-section" id="orderedItems">
+<div class="container">
+
+<span class="eyebrow">Your Selection</span>
+<h2>Ordered Items</h2>
+<p>Review your selected meals, adjust quantities and proceed with your order.</p>
+
+<div class="order-box">
+
+<div id="orderList">
+<p class="empty-order">You have not selected any food yet. Click a menu item to add it here.</p>
+</div>
+
+<div class="order-total">
+Total: <span id="orderTotal">Le 0</span>
+</div>
+
+<button class="action-btn" id="orderNowBtn">
+Order Now
+</button>
+
+<!-- CUSTOMER ORDER FORM -->
+<div class="order-form" id="customerOrderForm">
+
+<h3>Customer Information</h3>
+
+<form id="whatsappOrderForm">
+
+<div class="form-group">
+<label for="customerName">Full Name</label>
+<input type="text" id="customerName" required placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label for="customerPhone">Phone Number</label>
+<input type="tel" id="customerPhone" required placeholder="+232...">
+</div>
+
+<div class="form-group">
+<label for="customerAddress">Delivery Address</label>
+<textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
+</div>
+
+<div class="form-group">
+<label for="customerNote">Additional Note</label>
+<textarea id="customerNote" placeholder="Any special instructions?"></textarea>
+</div>
+
+<button type="submit" class="action-btn whatsapp-btn">
+Place Order on WhatsApp
+</button>
+
+</form>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ONLINE PAYMENT SECTION -->
+<section class="payment-section" id="onlinePayment">
+<div class="container">
+
+<span class="eyebrow">Secure Checkout Demo</span>
+<h2>Online Payment</h2>
+<p>Select your preferred payment method to complete your order.</p>
+
+<div class="payment-box">
+
+<h3>Choose Payment Method</h3>
+
+<div class="payment-options">
+
+<button class="payment-option" data-method="Orange Money">
+<icon-placeholder>🟠</icon-placeholder>
+<br>Orange Money
+</button>
+
+<button class="payment-option" data-method="Afrimoney">
+<icon-placeholder>🟢</icon-placeholder>
+<br>Afrimoney
+</button>
+
+<button class="payment-option" data-method="Bank Card">
+<icon-placeholder>💳</icon-placeholder>
+<br>Visa / Mastercard
+</button>
+
+</div>
+
+<div class="payment-form" id="mobilePaymentForm">
+
+<h3 id="mobilePaymentTitle">Mobile Money Payment</h3>
+
+<div class="form-group">
+<label for="mobileNumber">Mobile Money Number</label>
+<input type="tel" id="mobileNumber" placeholder="Enter your mobile money number">
+</div>
+
+<p><strong>Demo only:</strong> No real mobile money PIN is requested or processed.</p>
+
+<button class="action-btn" id="mobilePayBtn">
+Confirm Demo Payment
+</button>
+
+</div>
+
+<div class="payment-form" id="cardPaymentForm">
+
+<h3>Bank Card Details</h3>
+
+<p><strong>Demo only:</strong> Do not enter real card details. This demonstration does not process card payments.</p>
+
+<div class="form-group">
+<label for="cardNumber">Test Card Number</label>
+<input type="text" id="cardNumber" maxlength="19" placeholder="Demo card number">
+</div>
+
+<div class="form-group">
+<label for="expiryDate">Expiry Date</label>
+<input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+</div>
+
+<div class="form-group">
+<label for="cvv">Test CVV</label>
+<input type="text" id="cvv" maxlength="4" placeholder="Demo CVV">
+</div>
+
+<button class="action-btn" id="cardPayBtn">
+Confirm Demo Card Payment
+</button>
+
+</div>
+
+<!-- PAYMENT SUCCESS -->
+<div class="success-screen" id="paymentSuccess">
+
+<h2>✓ Payment Successful!</h2>
+
+<p>Your demonstration payment has been completed.</p>
+
+<p><strong>Order ID:</strong> <span id="successOrderId"></span></p>
+
+<p><strong>Payment Method:</strong> <span id="successMethod"></span></p>
+
+<p><strong>Amount Paid:</strong> <span id="successAmount"></span></p>
+
+<div class="sms-message">
+<strong>SMS Notification</strong>
+<p id="smsMessage"></p>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- DEMO PIN CONFIRMATION MODAL -->
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+
+<div class="modal-content">
+
+<span class="close-modal" id="closeModal">&times;</span>
+
+<h3 id="pinModalTitle">Confirm Demo Payment</h3>
+
+<p>This is a simulated payment confirmation. No real PIN is needed.</p>
+
+<button class="action-btn" id="confirmDemoPin">
+Confirm Simulated Payment
+</button>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<a class="brand" href="index.html">
+<img src="images/taste avenue logo.png"
+alt="Taste Avenue Logo" class="brand-logo">
+TASTE AVENUE
+</a>
+
+<p style="margin-top:12px">
+Every Bite Tells A Story.<br>
+Good food and great moments shared together.
+</p>
+</div>
+
+<div>
+<h3>Contact Us</h3>
+<p>
+Phone: 078555189<br>
+Email: hello@tasteavenue.example<br>
+Location: Goderich, Freetown
+</p>
+</div>
+
+<div>
+<h3>Follow Us</h3>
+<div class="socials">
+<a href="#">f</a>
+<a href="#">◎</a>
+<a href="#">▶</a>
+<a href="#">♪</a>
+</div>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Taste Avenue. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<script>
+
+// ======================================
+// RESTAURANT WHATSAPP CONFIGURATION
+// ======================================
+
+// Replace with your actual WhatsApp number.
+// Example: 23274702799
+
+const WHATSAPP_NUMBER = "23274702799";
+
+
+// ======================================
+// ORDER MANAGEMENT
+// ======================================
+
+let cart = [];
+
+let selectedPaymentMethod = "";
+
+let currentOrderTotal = 0;
+
+
+const orderList = document.getElementById("orderList");
+const orderTotal = document.getElementById("orderTotal");
+
+
+// ADD FOOD TO ORDER
+
+document.querySelectorAll(".menu-item").forEach(item => {
+
+    function addFoodToOrder() {
+
+        const name = item.dataset.name;
+        const price = Number(item.dataset.price);
+
+        if (!name || !Number.isFinite(price)) return;
+
+        const existing = cart.find(food => food.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        updateOrder();
+
+        document.getElementById("orderedItems")
+        .scrollIntoView({ behavior: "smooth" });
+    }
+
+    item.addEventListener("click", addFoodToOrder);
+
+    item.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            addFoodToOrder();
+        }
+    });
+
+});
+
+
+// UPDATE ORDER DISPLAY
+
+function updateOrder() {
+
+    orderList.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        orderList.innerHTML =
+        '<p class="empty-order">Your order is empty. Select a meal from the menu.</p>';
+
+    }
+
+    cart.forEach((item, index) => {
+
+        const row = document.createElement("div");
+
+        row.className = "order-row";
+
+        const details = document.createElement("div");
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Le " + item.price.toLocaleString("en-US") + " each";
+
+        details.append(heading, price);
+
+        const controls = document.createElement("div");
+        controls.className = "quantity-controls";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Decrease quantity");
+        minus.addEventListener("click", () => changeQuantity(index, -1));
+
+        const quantity = document.createElement("strong");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Increase quantity");
+        plus.addEventListener("click", () => changeQuantity(index, 1));
+
+        controls.append(minus, quantity, plus);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-item";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => removeItem(index));
+
+        row.append(details, controls, remove);
+
+        orderList.appendChild(row);
+
+    });
+
+    currentOrderTotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    orderTotal.textContent =
+    "Le " + currentOrderTotal.toLocaleString("en-US");
+
+}
+
+
+// CHANGE QUANTITY
+
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateOrder();
+
+}
+
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateOrder();
+
+}
+
+
+// ======================================
+// ORDER NOW
+// ======================================
+
+document.getElementById("orderNowBtn")
+.addEventListener("click", () => {
+
+    if (cart.length === 0) {
+        alert("Please select at least one food item.");
+        return;
+    }
+
+    const form = document.getElementById("customerOrderForm");
+
+    form.style.display = "block";
+
+    form.scrollIntoView({ behavior: "smooth" });
+
+});
+
+
+// ======================================
+// WHATSAPP ORDER INTEGRATION
+// ======================================
+
+function sendOrderToWhatsApp(event) {
+
+    event.preventDefault();
+
+    if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+        alert("Please configure your real WhatsApp number in the code.");
+        return;
+    }
+
+    if (cart.length === 0) {
+        alert("Your order is empty.");
+        return;
+    }
+
+    const name =
+    document.getElementById("customerName").value.trim();
+
+    const phone =
+    document.getElementById("customerPhone").value.trim();
+
+    const address =
+    document.getElementById("customerAddress").value.trim();
+
+    const note =
+    document.getElementById("customerNote").value.trim();
+
+    const orderDetails = cart.map(item => {
+
+        return `${item.quantity}x ${item.name} - Le ${
+            (item.quantity * item.price).toLocaleString("en-US")
+        }`;
+
+    }).join("\n");
+
+    const message = `NEW ORDER - TASTE AVENUE
+
+Food Items:
+${orderDetails}
+
+Total: Le ${currentOrderTotal.toLocaleString("en-US")}
+
+Customer Name: ${name}
+Phone: ${phone}
+Address: ${address}
+Note: ${note || "None"}`;
+
+    const whatsappURL =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+}
+
+document.getElementById("whatsappOrderForm")
+.addEventListener("submit", sendOrderToWhatsApp);
+
+
+// ======================================
+// PAYMENT METHOD SELECTION
+// ======================================
+
+const paymentOptions =
+document.querySelectorAll(".payment-option");
+
+paymentOptions.forEach(option => {
+
+    option.addEventListener("click", () => {
+
+        paymentOptions.forEach(btn =>
+            btn.classList.remove("selected")
+        );
+
+        option.classList.add("selected");
+
+        selectedPaymentMethod = option.dataset.method;
+
+        document.getElementById("mobilePaymentForm").style.display = "none";
+
+        document.getElementById("cardPaymentForm").style.display = "none";
+
+        document.getElementById("paymentSuccess").style.display = "none";
+
+        if (cart.length === 0) {
+
+            alert("Please select food items before making payment.");
+
+            option.classList.remove("selected");
+
+            selectedPaymentMethod = "";
+
+            return;
+        }
+
+        if (
+            selectedPaymentMethod === "Orange Money" ||
+            selectedPaymentMethod === "Afrimoney"
+        ) {
+
+            document.getElementById("mobilePaymentTitle")
+            .textContent = selectedPaymentMethod + " Payment";
+
+            document.getElementById("mobilePaymentForm")
+            .style.display = "block";
+
+        } else {
+
+            document.getElementById("cardPaymentForm")
+            .style.display = "block";
+
+        }
+
+    });
+
+});
+
+
+// ======================================
+// MOBILE MONEY PAYMENT DEMONSTRATION
+// ======================================
+
+document.getElementById("mobilePayBtn")
+.addEventListener("click", () => {
+
+    const mobileNumber =
+    document.getElementById("mobileNumber").value.trim();
+
+    if (!mobileNumber || !/^\+?[\d\s-]{7,20}$/.test(mobileNumber)) {
+
+        alert("Please enter a valid mobile money number.");
+
+        return;
+    }
+
+    document.getElementById("pinModal").style.display = "flex";
+
+});
+
+
+// CLOSE MODAL
+
+document.getElementById("closeModal")
+.addEventListener("click", () => {
+
+    document.getElementById("pinModal").style.display = "none";
+
+});
+
+
+// CONFIRM SIMULATED MOBILE PAYMENT
+
+document.getElementById("confirmDemoPin")
+.addEventListener("click", () => {
+
+    document.getElementById("pinModal").style.display = "none";
+
+    processPayment(selectedPaymentMethod);
+
+});
+
+
+// ======================================
+// BANK CARD PAYMENT DEMONSTRATION
+// ======================================
+
+document.getElementById("cardPayBtn")
+.addEventListener("click", () => {
+
+    const cardNumber =
+    document.getElementById("cardNumber").value.replace(/\s/g, "");
+
+    const expiry =
+    document.getElementById("expiryDate").value.trim();
+
+    const cvv =
+    document.getElementById("cvv").value.trim();
+
+    if (!/^\d{12,19}$/.test(cardNumber)) {
+
+        alert("Enter a valid DEMO card number.");
+
+        return;
+    }
+
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+
+        alert("Enter expiry date in MM/YY format.");
+
+        return;
+    }
+
+    if (!/^\d{3,4}$/.test(cvv)) {
+
+        alert("Enter a valid DEMO CVV.");
+
+        return;
+    }
+
+    processPayment("Bank Card (Visa / Mastercard)");
+
+});
+
+
+// ======================================
+// PROCESS PAYMENT
+// ======================================
+
+function processPayment(method) {
+
+    if (cart.length === 0 || currentOrderTotal <= 0) {
+        alert("Please select an order before payment.");
+        return;
+    }
+
+    const orderId =
+    "ORD-" + Date.now().toString().slice(-8);
+
+    const total =
+    "Le " + currentOrderTotal.toLocaleString("en-US");
+
+    document.getElementById("successOrderId").textContent = orderId;
+
+    document.getElementById("successMethod").textContent = method;
+
+    document.getElementById("successAmount").textContent = total;
+
+    document.getElementById("paymentSuccess").style.display = "block";
+
+    // Simulated SMS notification
+    sendSMSNotification(method, total, orderId);
+
+    document.getElementById("paymentSuccess")
+    .scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// ======================================
+// SMS NOTIFICATION FUNCTION
+// ======================================
+
+
+function sendSMSNotification(method, total, orderId) {
+
+    const ownerNumber = "+232 74 702799";
+
+    const sms =
+    `SMS sent to owner ${ownerNumber}: Payment of ${total} received for Order #${orderId} via ${method}`;
+
+    document.getElementById("smsMessage").textContent = sms;
+
+    console.log(sms);
+
+}
+
+
+
+
+
+// ======================================
+// END OF PAYMENT SYSTEM
+// ======================================
+
+</script>
+
+</body>
+</html>
