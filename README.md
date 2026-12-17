@@ -38,10 +38,4 @@ Extract the ZIP and open `index.html` in a browser, or open the folder in VS Cod
 4. Choose Deploy from a branch, select `main` and `/ (root)`, then Save.
 5. Wait for the published URL and test it on desktop and mobile.
 
-## Before final submission
-- Verify the restaurant phone number, email, address, opening hours, menu items and prices.
-- Replace placeholder email and social links.
-- Run all tests in `portfolio/TEST_PLAN.md` and record actual results.
-- Capture fresh screenshots from the implemented website.
-- Add actual Figma wireframes, user research evidence and A3 portfolio boards.
-- Generate the website QR code only after deployment.
+
