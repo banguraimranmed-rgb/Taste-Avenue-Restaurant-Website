@@ -1,7 +1,2444 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Taste Avenue restaurant — good food, warm hospitality and memorable dining in Goderich, Freetown."><title>Index | Taste Avenue</title><link rel="stylesheet" href="css/style.css"></head><body><header class="header"><div class="container nav"><a class="brand" href="index.html">
- <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><button class="menu-toggle" aria-label=9"Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html" class="active">Home</a><a href="about.html" class="">About Us</a><a href="menu.html" class="">Menu</a><a href="reservation.html" class="">Reservation</a><a href="gallery.html" class="">Gallery</a><a href="contact.html" class="">Contact</a><a class="nav-book" href="reservation.html">Book a Table</a></nav></div></header><main><section class="hero"><div class="container hero-grid"><div><span class="eyebrow">Welcome to Taste Avenue</span><h1>GOOD FOOD.<br>GOOD MOMENT.</h1><p>Discover delicious meals, warm hospitality and memorable dining experiences. Every visit is a reason to gather, share and enjoy.</p><div class="actions"><a class="btn" href="menu.html">Explore Our Menu</a><a class="btn outline" href="reservation.html">Book a Table</a></div></div><img class="hero-img" src="images/restaurant-hero.jpg" alt="Warmly lit restaurant interior"></div></section><section class="section"><div class="container"><div class="section-head"><span class="eyebrow">A taste you will love</span><h2>Our Featured Meals</h2><p>Made with care, served with warmth and prepared to make every moment special.</p></div><div class="food-grid"><article class="food-card"><img src="images/fried-rice.jpg" alt="Fried rice"><div class="body"><h3>Fried Rice</h3><span class="price">Le 150</span></div></article><article class="food-card"><img src="images/burger.jpg" alt="Beef burger"><div class="body"><h3>Beef Burger</h3><span class="price">Le 100</span></div></article><article class="food-card"><img src="images/pizza.jpg" alt="Pizza"><div class="body"><h3>Pizza</h3><span class="price">Le 200</span></div></article></div><div style="text-align:center;margin-top:28px"><a class="btn" href="menu.html">View Full Menu</a></div></div></section><section class="section alt"><div class="container split"><img src="images/restaurant-interior.jpg" alt="Restaurant dining room"><div><span class="eyebrow">Our story</span><h2>About Taste Avenue</h2><p>At Taste Avenue, we believe every meal should be a memorable experience. We bring people together through delicious food, quality service and a welcoming atmosphere.</p><a class="btn" href="about.html">Discover Our Story</a></div></div></section><section class="banner"><span class="eyebrow">Your table is waiting</span><h2>Ready For A Great Dining Experience?</h2><p>Join us for delicious food and memorable moments.</p><a class="btn gold" href="reservation.html">Reserve a Table</a></section></main><footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html">
-    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><p style="margin-top:12px">Every Bite Tells A Story.<br>Good food and great moments shared together.</p></div><div><h3>Contact Us</h3><p>Phone: 078555189<br>Email: hello@tasteavenue.example<br>Location: Goderich, Freetown</p></div><div><h3>Follow Us</h3><div class="socials"><a href="#">f</a><a href="#">◎</a><a href="#">▶</a><a href="#">♪</a></div></div></div><div class="copyright">© 2026 Taste Avenue. All Rights Reserved.</div></div></footer><script src="js/main.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Taste Avenue — delicious food, warm hospitality and memorable dining in Goderich, Freetown, Sierra Leone.">
+    <meta name="theme-color" content="#14251f">
+    <title>Home | Taste Avenue</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --home-dark: #14251f;
+            --home-green: #1c7548;
+            --home-green-dark: #145c38;
+            --home-gold: #c9a66b;
+            --home-text: #252b28;
+            --home-muted: #737b76;
+            --home-light: #f7f8f5;
+            --home-white: #ffffff;
+            --home-shadow: 0 12px 35px rgba(0,0,0,.08);
+            --home-radius: 17px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .home-page,
+        .home-page * {
+            box-sizing: border-box;
+        }
+
+        .home-page {
+            color: var(--home-text);
+        }
+
+        .home-container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        .home-section {
+            padding: 85px 0;
+        }
+
+        .home-section.alt {
+            background: var(--home-light);
+        }
+
+        .home-section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .home-section-heading .eyebrow {
+            color: var(--home-green);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: .78rem;
+        }
+
+        .home-section-heading h2 {
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            margin: 10px 0;
+            color: var(--home-dark);
+        }
+
+        .home-section-heading p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: var(--home-muted);
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 50px;
+            padding: 13px 24px;
+            border-radius: 8px;
+            background: var(--home-green);
+            color: white;
+            font-weight: 800;
+            border: 1px solid var(--home-green);
+            text-align: center;
+            transition: .25s ease;
+            cursor: pointer;
+        }
+
+        .home-btn:hover {
+            background: var(--home-green-dark);
+            border-color: var(--home-green-dark);
+            transform: translateY(-3px);
+        }
+
+        .home-btn.outline {
+            background: transparent;
+            border-color: white;
+            color: white;
+        }
+
+        .home-btn.outline:hover {
+            background: white;
+            color: var(--home-dark);
+        }
+
+        .home-btn.gold {
+            background: var(--home-gold);
+            border-color: var(--home-gold);
+            color: var(--home-dark);
+        }
+
+        /* TOP BAR */
+
+        .home-topbar {
+            background: var(--home-dark);
+            color: white;
+            font-size: .82rem;
+            padding: 9px 0;
+        }
+
+        .home-topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-topbar-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .home-topbar a {
+            color: white;
+        }
+
+        /* STICKY HEADER */
+
+        .home-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            transition: box-shadow .25s;
+        }
+
+        .home-header.scrolled {
+            box-shadow: 0 5px 22px rgba(0,0,0,.12);
+        }
+
+        .home-header-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .home-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--home-dark);
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .home-brand img {
+            width: 49px;
+            height: 49px;
+            object-fit: contain;
+        }
+
+        .home-nav {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .home-nav a {
+            color: var(--home-dark);
+            font-weight: 700;
+            font-size: .91rem;
+            transition: color .2s;
+        }
+
+        .home-nav a:hover,
+        .home-nav a.active {
+            color: var(--home-green);
+        }
+
+        .home-nav .home-order-link {
+            background: var(--home-green);
+            color: white;
+            padding: 12px 19px;
+            border-radius: 8px;
+        }
+
+        .home-nav .home-order-link:hover {
+            color: white;
+            background: var(--home-green-dark);
+        }
+
+        .home-menu-toggle {
+            display: none;
+            width: 45px;
+            height: 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: var(--home-dark);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO SLIDER */
+
+        .home-hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            background: var(--home-dark);
+            isolation: isolate;
+        }
+
+        .home-hero-slides,
+        .home-hero-slide {
+            position: absolute;
+            inset: 0;
+        }
+
+        .home-hero-slide {
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            z-index: -2;
+        }
+
+        .home-hero-slide.active {
+            opacity: 1;
+        }
+
+        .home-hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(0,0,0,.82),
+                rgba(0,0,0,.48) 65%,
+                rgba(0,0,0,.35)
+            );
+            z-index: -1;
+        }
+
+        .home-hero-content {
+            max-width: 780px;
+            padding: 95px 0 145px;
+            position: relative;
+        }
+
+        .home-rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.35);
+            color: white;
+            font-size: .87rem;
+            margin-bottom: 20px;
+        }
+
+        .home-rating-badge .stars {
+            color: #f4c75e;
+        }
+
+        .home-hero h1 {
+            color: white;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            line-height: 1.05;
+            margin: 0 0 20px;
+            max-width: 850px;
+        }
+
+        .home-hero-content > p {
+            max-width: 650px;
+            color: rgba(255,255,255,.9);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            line-height: 1.8;
+        }
+
+        .home-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .home-trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-top: 28px;
+            color: white;
+            font-size: .91rem;
+        }
+
+        .home-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .home-open-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+        }
+
+        .home-status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #e34a4a;
+            display: inline-block;
+        }
+
+        .home-open-status.open {
+            color: #91e5ae;
+        }
+
+        .home-open-status.open .home-status-dot {
+            background: #2fca70;
+            animation: homePulse 1.5s infinite;
+        }
+
+        .home-open-status.closed {
+            color: #ffaaaa;
+        }
+
+        .home-slider-dots {
+            position: absolute;
+            bottom: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .home-slider-dots button {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1px solid white;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .home-slider-dots button.active {
+            background: white;
+            width: 29px;
+            border-radius: 10px;
+        }
+
+        /* QUICK INFO */
+
+        .home-quick-wrap {
+            position: relative;
+            z-index: 5;
+            margin-top: -65px;
+        }
+
+        .home-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .home-quick-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px 18px;
+            box-shadow: var(--home-shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            min-height: 125px;
+        }
+
+        .home-quick-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #edf6ef;
+            font-size: 22px;
+        }
+
+        .home-quick-card h3 {
+            margin: 2px 0 7px;
+            font-size: 1rem;
+            color: var(--home-dark);
+        }
+
+        .home-quick-card p {
+            margin: 0;
+            font-size: .87rem;
+            color: var(--home-muted);
+            line-height: 1.55;
+        }
+
+        /* DISH CARDS */
+
+        .home-food-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 21px;
+        }
+
+        .home-food-card {
+            border-radius: var(--home-radius);
+            overflow: hidden;
+            background: white;
+            box-shadow: var(--home-shadow);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .home-food-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.13);
+        }
+
+        .home-food-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .home-food-card:hover .home-food-image img {
+            transform: scale(1.07);
+        }
+
+        .home-category-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: white;
+            color: var(--home-green);
+            border-radius: 30px;
+            padding: 7px 11px;
+            font-size: .75rem;
+            font-weight: 800;
+        }
+
+        .home-food-body {
+            padding: 19px;
+        }
+
+        .home-food-body h3 {
+            margin: 0 0 8px;
+            color: var(--home-dark);
+            font-size: 1.12rem;
+        }
+
+        .home-food-body p {
+            color: var(--home-muted);
+            line-height: 1.6;
+            min-height: 48px;
+            font-size: .9rem;
+            margin: 0 0 13px;
+        }
+
+        .home-food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .home-food-price {
+            color: var(--home-green);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .home-food-rating {
+            font-size: .78rem;
+            color: #a67c28;
+        }
+
+        .home-food-card .home-btn {
+            width: 100%;
+            min-height: 44px;
+        }
+
+        .home-center-action {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* ABOUT */
+
+        .home-about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .home-about-images {
+            position: relative;
+            min-height: 460px;
+        }
+
+        .home-about-main {
+            width: 82%;
+            height: 410px;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+
+        .home-about-small {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 46%;
+            height: 205px;
+            object-fit: cover;
+            border: 8px solid white;
+            border-radius: 17px;
+        }
+
+        .home-experience-badge {
+            position: absolute;
+            left: 15px;
+            bottom: 35px;
+            background: var(--home-green);
+            color: white;
+            padding: 17px 20px;
+            border-radius: 12px;
+            box-shadow: var(--home-shadow);
+            text-align: center;
+        }
+
+        .home-experience-badge strong {
+            display: block;
+            font-size: 1.7rem;
+        }
+
+        .home-about-copy .eyebrow {
+            color: var(--home-green);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .home-about-copy h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            color: var(--home-dark);
+            margin: 12px 0 18px;
+        }
+
+        .home-about-copy > p {
+            color: var(--home-muted);
+            line-height: 1.9;
+        }
+
+        .home-checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 24px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .home-checklist li {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            font-weight: 700;
+            font-size: .91rem;
+        }
+
+        .home-checklist span {
+            color: var(--home-green);
+        }
+
+        .home-counters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 65px;
+        }
+
+        .home-counter {
+            text-align: center;
+            background: white;
+            padding: 23px 10px;
+            border-radius: 13px;
+            box-shadow: var(--home-shadow);
+        }
+
+        .home-counter strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--home-green);
+            margin-bottom: 5px;
+        }
+
+        .home-counter span {
+            color: var(--home-muted);
+            font-size: .86rem;
+        }
+
+        /* CATEGORIES */
+
+        .home-category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 19px;
+        }
+
+        .home-category-card {
+            min-height: 220px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-end;
+            padding: 22px;
+            color: white;
+            isolation: isolate;
+        }
+
+        .home-category-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            transition: transform .5s;
+        }
+
+        .home-category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,.8));
+            z-index: -1;
+        }
+
+        .home-category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .home-category-card h3 {
+            color: white;
+            font-size: 1.35rem;
+            margin: 0;
+        }
+
+        /* OFFER */
+
+        .home-offer {
+            position: relative;
+            isolation: isolate;
+            background: var(--home-dark);
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .home-offer > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .home-offer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(12,25,19,.83);
+            z-index: -1;
+        }
+
+        .home-offer-content {
+            max-width: 800px;
+            margin: auto;
+            padding: 80px 0;
+        }
+
+        .home-offer-badge {
+            display: inline-block;
+            background: var(--home-gold);
+            color: var(--home-dark);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: .82rem;
+        }
+
+        .home-offer h2 {
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            margin: 18px 0 12px;
+        }
+
+        .home-offer p {
+            color: rgba(255,255,255,.9);
+            line-height: 1.8;
+        }
+
+        .home-countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .home-countdown-box {
+            min-width: 75px;
+            padding: 14px 10px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 10px;
+            background: rgba(255,255,255,.1);
+        }
+
+        .home-countdown-box strong {
+            display: block;
+            font-size: 1.7rem;
+        }
+
+        .home-countdown-box span {
+            font-size: .76rem;
+            color: #ddd;
+        }
+
+        /* GALLERY */
+
+        .home-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .home-gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .home-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .home-gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .home-gallery-caption {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 30px 17px 16px;
+            color: white;
+            font-weight: 800;
+            background: linear-gradient(transparent, rgba(0,0,0,.75));
+        }
+
+        /* REVIEWS */
+
+        .home-review-summary {
+            text-align: center;
+            margin: -12px 0 30px;
+        }
+
+        .home-review-summary strong {
+            font-size: 2rem;
+            color: var(--home-dark);
+        }
+
+        .home-review-summary span {
+            color: #b1842c;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .home-review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .home-review-card {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            box-shadow: var(--home-shadow);
+        }
+
+        .home-review-stars {
+            color: #d7a638;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .home-review-card p {
+            color: var(--home-muted);
+            line-height: 1.8;
+        }
+
+        .home-review-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .home-review-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 900;
+            background: var(--home-green);
+        }
+
+        .home-review-person strong {
+            display: block;
+        }
+
+        .home-review-person small {
+            color: var(--home-muted);
+        }
+
+        /* RESERVATION CTA */
+
+        .home-reservation {
+            position: relative;
+            isolation: isolate;
+            color: white;
+            background: var(--home-dark);
+        }
+
+        .home-reservation > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .home-reservation::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            z-index: -1;
+        }
+
+        .home-reservation-content {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .home-reservation h2 {
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.3rem);
+            margin: 0 0 12px;
+        }
+
+        .home-reservation-content > p {
+            color: #eee;
+            line-height: 1.8;
+        }
+
+        .home-reservation-form {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr .8fr auto;
+            gap: 10px;
+            max-width: 900px;
+            margin: 30px auto 22px;
+            padding: 14px;
+            background: white;
+            border-radius: 13px;
+        }
+
+        .home-reservation-form input,
+        .home-reservation-form select {
+            min-width: 0;
+            width: 100%;
+            min-height: 49px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #222;
+            font: inherit;
+        }
+
+        .home-reservation-details {
+            color: white;
+            line-height: 1.8;
+        }
+
+        /* LOCATION */
+
+        .home-location-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .home-map {
+            width: 100%;
+            height: 370px;
+            border: 0;
+            border-radius: 15px;
+        }
+
+        .home-location-info {
+            padding: 15px 0;
+        }
+
+        .home-location-info h3 {
+            font-size: 1.7rem;
+            color: var(--home-dark);
+            margin-top: 0;
+        }
+
+        .home-location-info p {
+            line-height: 1.9;
+            color: var(--home-muted);
+            margin-bottom: 17px;
+        }
+
+        .home-location-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        /* FOOTER */
+
+        .home-footer {
+            background: #101d18;
+            color: #ddd;
+            padding: 65px 0 0;
+        }
+
+        .home-footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 40px;
+        }
+
+        .home-footer h3 {
+            color: white;
+            font-size: 1.1rem;
+            margin: 0 0 18px;
+        }
+
+        .home-footer p {
+            color: #c6cec9;
+            line-height: 1.8;
+            font-size: .91rem;
+        }
+
+        .home-footer-links {
+            display: grid;
+            gap: 11px;
+        }
+
+        .home-footer-links a {
+            color: #c6cec9;
+            font-size: .91rem;
+        }
+
+        .home-footer-links a:hover {
+            color: var(--home-gold);
+        }
+
+        .home-footer .brand {
+            color: white;
+        }
+
+        .home-footer .brand img {
+            width: 49px;
+            height: 49px;
+            object-fit: contain;
+        }
+
+        .home-footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.13);
+            padding: 20px 0;
+            text-align: center;
+            font-size: .87rem;
+            color: #b9c1bc;
+        }
+
+        .home-footer-socials {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .home-footer-socials a {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: rgba(255,255,255,.12);
+            font-weight: 800;
+        }
+
+        .home-footer-socials a:hover {
+            background: var(--home-green);
+        }
+
+        /* FLOATING BUTTONS */
+
+        .home-floating-whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 22px;
+            z-index: 900;
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            background: #20bd5a;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+            animation: homePulse 2s infinite;
+        }
+
+        .home-back-top {
+            position: fixed;
+            right: 28px;
+            bottom: 92px;
+            z-index: 899;
+            width: 43px;
+            height: 43px;
+            display: none;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            color: white;
+            background: var(--home-dark);
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .home-back-top.show {
+            display: grid;
+        }
+
+        /* REVEAL ANIMATION */
+
+        .home-reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+
+        .home-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes homePulse {
+            0% { box-shadow: 0 0 0 0 rgba(32,189,90,.45); }
+            70% { box-shadow: 0 0 0 13px rgba(32,189,90,0); }
+            100% { box-shadow: 0 0 0 0 rgba(32,189,90,0); }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .home-nav {
+                gap: 13px;
+            }
+
+            .home-nav a {
+                font-size: .84rem;
+            }
+
+            .home-food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .home-topbar-group:last-child {
+                display: none;
+            }
+
+            .home-header-inner {
+                min-height: 70px;
+            }
+
+            .home-menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .home-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: 0 12px 22px rgba(0,0,0,.1);
+                padding: 18px 5%;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                visibility: hidden;
+                transition: max-height .35s ease, opacity .25s ease, visibility .25s;
+            }
+
+            .home-nav.open {
+                max-height: 440px;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .home-nav a {
+                padding: 13px 5px;
+                border-bottom: 1px solid #eee;
+                font-size: 1rem;
+            }
+
+            .home-nav .home-order-link {
+                margin-top: 12px;
+                text-align: center;
+                border: 0;
+            }
+
+            .home-hero {
+                min-height: 790px;
+            }
+
+            .home-hero-content {
+                padding: 80px 0 160px;
+            }
+
+            .home-hero h1 {
+                font-size: clamp(2.7rem, 12vw, 4.5rem);
+            }
+
+            .home-quick-wrap {
+                margin-top: -45px;
+            }
+
+            .home-about-grid,
+            .home-location-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .home-about-images {
+                min-height: 370px;
+            }
+
+            .home-about-main {
+                height: 330px;
+            }
+
+            .home-about-small {
+                height: 160px;
+            }
+
+            .home-counters {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-reservation-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .home-reservation-form button {
+                grid-column: 1 / -1;
+            }
+
+            .home-map {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-section {
+                padding: 60px 0;
+            }
+
+            .home-topbar {
+                font-size: .73rem;
+            }
+
+            .home-topbar-inner {
+                justify-content: center;
+            }
+
+            .home-brand {
+                font-size: .88rem;
+            }
+
+            .home-brand img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .home-hero {
+                min-height: 750px;
+            }
+
+            .home-hero-actions {
+                flex-direction: column;
+            }
+
+            .home-hero-actions .home-btn {
+                width: 100%;
+            }
+
+            .home-trust-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .home-quick-grid {
+                gap: 10px;
+            }
+
+            .home-quick-card {
+                padding: 16px 12px;
+                min-height: 145px;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .home-quick-card p {
+                font-size: .8rem;
+            }
+
+            .home-food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-food-image {
+                height: 235px;
+            }
+
+            .home-checklist {
+                grid-template-columns: 1fr;
+            }
+
+            .home-category-card {
+                min-height: 155px;
+                padding: 14px;
+            }
+
+            .home-category-card h3 {
+                font-size: 1rem;
+            }
+
+            .home-gallery-grid {
+                gap: 10px;
+            }
+
+            .home-gallery-item {
+                height: 170px;
+            }
+
+            .home-reservation-form {
+                grid-template-columns: 1fr;
+            }
+
+            .home-reservation-form button {
+                grid-column: auto;
+            }
+
+            .home-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .home-floating-whatsapp {
+                right: 14px;
+                bottom: 15px;
+                width: 53px;
+                height: 53px;
+            }
+
+            .home-back-top {
+                right: 20px;
+                bottom: 80px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-page *,
+            .home-page *::before,
+            .home-page *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="home-topbar">
+    <div class="home-container home-topbar-inner">
+        <div class="home-topbar-group">
+            <span>🕒 Monday – Sunday: 10:00 AM – 11:00 PM</span>
+            <span>📍 Goderich, Freetown</span>
+        </div>
+
+        <div class="home-topbar-group">
+            <a href="tel:+23274702799">☎ +232 74 702799</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="home-header" id="homeHeader">
+    <div class="home-container home-header-inner">
+
+        <a class="brand home-brand" href="index.html">
+            <img src="images/taste avenue logo.png" alt="Taste Avenue Logo">
+            TASTE AVENUE
+        </a>
+
+        <button class="home-menu-toggle"
+                id="homeMenuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="home-nav" id="homeNavigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="contact.html">Contact</a>
+            <a href="menu.html" class="home-order-link">Order Now</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="home-page">
+
+    <!-- HERO SLIDER -->
+    <section class="home-hero">
+
+        <div class="home-hero-slides" aria-hidden="true">
+
+            <div class="home-hero-slide active">
+                <img src="images/restaurant-hero.jpg" alt="">
+            </div>
+
+            <div class="home-hero-slide">
+                <img src="images/restaurant-interior.jpg" alt="">
+            </div>
+
+            <div class="home-hero-slide">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85" alt="">
+            </div>
+
+        </div>
+
+        <div class="home-container">
+            <div class="home-hero-content">
+
+                <div class="home-rating-badge">
+                    <span class="stars">★★★★★</span>
+                    <span>Customer Favourite in Freetown</span>
+                </div>
+
+                <span class="eyebrow">Welcome to Taste Avenue</span>
+
+                <h1>TASTE FRESH.<br>LIVE FULLY.</h1>
+
+                <p>
+                    Order your favourite dishes on WhatsApp or reserve your
+                    table in less than 1 minute. Enjoy delicious food, warm
+                    hospitality and memorable moments at Taste Avenue.
+                </p>
+
+                <div class="home-hero-actions">
+                    <a href="menu.html" class="home-btn">🍽 Order Now</a>
+                    <a href="reservation.html" class="home-btn outline">Reserve a Table</a>
+                </div>
+
+                <div class="home-trust-row">
+                    <span class="home-trust-item">🚚 Fast Delivery in Freetown</span>
+                    <span class="home-trust-item">💳 Orange Money Accepted</span>
+                    <span class="home-open-status" id="homeOpenStatus">
+                        <span class="home-status-dot"></span>
+                        Checking hours...
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="home-slider-dots" id="homeSliderDots">
+            <button class="active" type="button" aria-label="Show slide 1"></button>
+            <button type="button" aria-label="Show slide 2"></button>
+            <button type="button" aria-label="Show slide 3"></button>
+        </div>
+
+    </section>
+
+    <!-- QUICK INFO STRIP -->
+    <section class="home-quick-wrap">
+        <div class="home-container">
+            <div class="home-quick-grid">
+
+                <div class="home-quick-card home-reveal">
+                    <span class="home-quick-icon">🚚</span>
+                    <div>
+                        <h3>Fast Delivery</h3>
+                        <p>Hot food delivered in Freetown. Confirm availability with us.</p>
+                    </div>
+                </div>
+
+                <div class="home-quick-card home-reveal">
+                    <span class="home-quick-icon">🥬</span>
+                    <div>
+                        <h3>Fresh Daily</h3>
+                        <p>Fresh ingredients and delicious meals prepared with care.</p>
+                    </div>
+                </div>
+
+                <div class="home-quick-card home-reveal">
+                    <span class="home-quick-icon">💳</span>
+                    <div>
+                        <h3>Easy Payment</h3>
+                        <p>Ask us about Orange Money, Afrimoney, card and cash options.</p>
+                    </div>
+                </div>
+
+                <div class="home-quick-card home-reveal">
+                    <span class="home-quick-icon">📅</span>
+                    <div>
+                        <h3>Book in 1 Minute</h3>
+                        <p>Send your reservation request through our website.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MOST LOVED DISHES -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="home-section-heading home-reveal">
+                <span class="eyebrow">Made with care</span>
+                <h2>Most Loved Dishes</h2>
+                <p>Our customers' favourites, made fresh to order.</p>
+            </div>
+
+            <div class="home-food-grid">
+
+                <article class="home-food-card home-reveal">
+                    <div class="home-food-image">
+                        <img src="images/fried-rice.jpg" alt="Taste Avenue chicken fried rice" loading="lazy">
+                        <span class="home-category-badge">Rice Dishes</span>
+                    </div>
+                    <div class="home-food-body">
+                        <h3>Chicken Fried Rice</h3>
+                        <p>Delicious fried rice prepared for a satisfying meal.</p>
+                        <div class="home-food-bottom">
+                            <span class="home-food-price">Le 150</span>
+                            <span class="home-food-rating">Customer favourite</span>
+                        </div>
+                        <a href="menu.html" class="home-btn">Order Now</a>
+                    </div>
+                </article>
+
+                <article class="home-food-card home-reveal">
+                    <div class="home-food-image">
+                        <img src="images/burger.jpg" alt="Taste Avenue beef burger" loading="lazy">
+                        <span class="home-category-badge">Fast Food</span>
+                    </div>
+                    <div class="home-food-body">
+                        <h3>Beef Burger</h3>
+                        <p>A tasty burger for anyone looking for a satisfying bite.</p>
+                        <div class="home-food-bottom">
+                            <span class="home-food-price">Le 100</span>
+                            <span class="home-food-rating">Customer favourite</span>
+                        </div>
+                        <a href="menu.html" class="home-btn">Order Now</a>
+                    </div>
+                </article>
+
+                <article class="home-food-card home-reveal">
+                    <div class="home-food-image">
+                        <img src="images/pizza.jpg" alt="Taste Avenue cheese pizza" loading="lazy">
+                        <span class="home-category-badge">Pizza</span>
+                    </div>
+                    <div class="home-food-body">
+                        <h3>Cheese Pizza</h3>
+                        <p>Enjoy a delicious pizza made for sharing.</p>
+                        <div class="home-food-bottom">
+                            <span class="home-food-price">Le 200</span>
+                            <span class="home-food-rating">Customer favourite</span>
+                        </div>
+                        <a href="menu.html" class="home-btn">Order Now</a>
+                    </div>
+                </article>
+
+                <article class="home-food-card home-reveal">
+                    <div class="home-food-image">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+                             alt="Grilled chicken meal" loading="lazy">
+                        <span class="home-category-badge">Grills</span>
+                    </div>
+                    <div class="home-food-body">
+                        <h3>Chicken Wings</h3>
+                        <p>Flavourful wings for a delicious meal or snack.</p>
+                        <div class="home-food-bottom">
+                            <span class="home-food-price">Le 85</span>
+                            <span class="home-food-rating">Customer favourite</span>
+                        </div>
+                        <a href="menu.html" class="home-btn">Order Now</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="home-center-action">
+                <a href="menu.html" class="home-btn">View Full Menu →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT / WHY CHOOSE US -->
+    <section class="home-section alt">
+        <div class="home-container">
+
+            <div class="home-about-grid">
+
+                <div class="home-about-images home-reveal">
+                    <img class="home-about-main"
+                         src="images/restaurant-interior.jpg"
+                         alt="Taste Avenue restaurant interior"
+                         loading="lazy">
+
+                    <img class="home-about-small"
+                         src="images/restaurant-hero.jpg"
+                         alt="Restaurant dining atmosphere"
+                         loading="lazy">
+
+                    <div class="home-experience-badge">
+                        <strong>Our Story</strong>
+                        <span>Good food, great moments</span>
+                    </div>
+                </div>
+
+                <div class="home-about-copy home-reveal">
+                    <span class="eyebrow">Our Story</span>
+
+                    <h2>Why Customers Choose Taste Avenue</h2>
+
+                    <p>
+                        At Taste Avenue, we believe every meal should be a
+                        memorable experience. We bring people together through
+                        delicious food, quality service and a welcoming
+                        atmosphere in Freetown.
+                    </p>
+
+                    <ul class="home-checklist">
+                        <li><span>✓</span> Food prepared with care</li>
+                        <li><span>✓</span> Welcoming dining atmosphere</li>
+                        <li><span>✓</span> Meals for family and friends</li>
+                        <li><span>✓</span> Convenient online ordering</li>
+                        <li><span>✓</span> Reservation enquiries</li>
+                        <li><span>✓</span> Event and catering enquiries</li>
+                    </ul>
+
+                    <a href="contact.html" class="home-btn">Learn More / Contact Us</a>
+                </div>
+
+            </div>
+
+            <!-- COUNTERS: Replace sample figures with verified business figures -->
+            <div class="home-counters">
+
+                <div class="home-counter home-reveal">
+                    <strong data-count="5" data-suffix="+">0</strong>
+                    <span>Years Experience</span>
+                </div>
+
+                <div class="home-counter home-reveal">
+                    <strong data-count="10000" data-suffix="+">0</strong>
+                    <span>Happy Customers</span>
+                </div>
+
+                <div class="home-counter home-reveal">
+                    <strong data-count="50" data-suffix="+">0</strong>
+                    <span>Dishes on Menu</span>
+                </div>
+
+                <div class="home-counter home-reveal">
+                    <strong data-count="49" data-decimals="1" data-suffix="/5">0</strong>
+                    <span>Average Rating</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOD CATEGORIES -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="home-section-heading home-reveal">
+                <span class="eyebrow">Discover something delicious</span>
+                <h2>Explore Our Menu</h2>
+                <p>Choose a category and find something you'll love.</p>
+            </div>
+
+            <div class="home-category-grid">
+
+                <a class="home-category-card home-reveal" href="menu.html?category=rice">
+                    <img src="images/fried-rice.jpg" alt="Rice dishes" loading="lazy">
+                    <h3>Rice Dishes</h3>
+                </a>
+
+                <a class="home-category-card home-reveal" href="menu.html?category=grills">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+                         alt="Grilled meals" loading="lazy">
+                    <h3>Grills</h3>
+                </a>
+
+                <a class="home-category-card home-reveal" href="menu.html?category=seafood">
+                    <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=900&q=85"
+                         alt="Seafood dishes" loading="lazy">
+                    <h3>Seafood</h3>
+                </a>
+
+                <a class="home-category-card home-reveal" href="menu.html?category=burgers">
+                    <img src="images/burger.jpg" alt="Burgers and fast food" loading="lazy">
+                    <h3>Burgers & Fast Food</h3>
+                </a>
+
+                <a class="home-category-card home-reveal" href="menu.html?category=drinks">
+                    <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85"
+                         alt="Refreshing drinks" loading="lazy">
+                    <h3>Drinks</h3>
+                </a>
+
+                <a class="home-category-card home-reveal" href="menu.html?category=desserts">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
+                         alt="Desserts" loading="lazy">
+                    <h3>Desserts</h3>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER -->
+    <!-- Confirm the offer details and availability before publishing -->
+    <section class="home-offer">
+
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1800&q=85"
+             alt="A table of delicious food"
+             loading="lazy">
+
+        <div class="home-container home-offer-content home-reveal">
+
+            <span class="home-offer-badge">Limited Offer</span>
+
+            <h2>Weekend Family Pack</h2>
+
+            <p>
+                Ask us about our family meal offers and available delivery options.
+                Contact Taste Avenue to confirm current prices and availability.
+            </p>
+
+            <div class="home-countdown" id="homeCountdown">
+                <div class="home-countdown-box">
+                    <strong id="offerDays">00</strong>
+                    <span>Days</span>
+                </div>
+                <div class="home-countdown-box">
+                    <strong id="offerHours">00</strong>
+                    <span>Hours</span>
+                </div>
+                <div class="home-countdown-box">
+                    <strong id="offerMinutes">00</strong>
+                    <span>Minutes</span>
+                </div>
+                <div class="home-countdown-box">
+                    <strong id="offerSeconds">00</strong>
+                    <span>Seconds</span>
+                </div>
+            </div>
+
+            <a class="home-btn gold"
+               href="https://wa.me/23274702799?text=Hello%2C%20I%20want%20to%20ask%20about%20the%20Weekend%20Family%20Pack.">
+                Claim Offer on WhatsApp
+            </a>
+
+        </div>
+    </section>
+
+    <!-- GALLERY PREVIEW -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="home-section-heading home-reveal">
+                <span class="eyebrow">A look inside Taste Avenue</span>
+                <h2>Moments & Flavours</h2>
+                <p>Take a look at the food, atmosphere and experiences we love sharing.</p>
+            </div>
+
+            <div class="home-gallery-grid">
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="images/restaurant-hero.jpg" alt="Taste Avenue restaurant atmosphere" loading="lazy">
+                    <span class="home-gallery-caption">Our Restaurant</span>
+                </div>
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="images/fried-rice.jpg" alt="Fried rice meal" loading="lazy">
+                    <span class="home-gallery-caption">Fresh Meals</span>
+                </div>
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="images/burger.jpg" alt="Beef burger" loading="lazy">
+                    <span class="home-gallery-caption">Good Food</span>
+                </div>
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="images/pizza.jpg" alt="Pizza" loading="lazy">
+                    <span class="home-gallery-caption">Made to Enjoy</span>
+                </div>
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="images/restaurant-interior.jpg" alt="Dining area" loading="lazy">
+                    <span class="home-gallery-caption">Warm Hospitality</span>
+                </div>
+
+                <div class="home-gallery-item home-reveal">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"
+                         alt="Restaurant dining experience" loading="lazy">
+                    <span class="home-gallery-caption">Memorable Moments</span>
+                </div>
+
+            </div>
+
+            <div class="home-center-action">
+                <a href="gallery.html" class="home-btn">View Full Gallery →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <!-- Replace these illustrative review examples with genuine customer reviews -->
+    <section class="home-section alt">
+        <div class="home-container">
+
+            <div class="home-section-heading home-reveal">
+                <span class="eyebrow">Guest experiences</span>
+                <h2>What Our Customers Say</h2>
+                <p>We value every guest and every experience shared with us.</p>
+            </div>
+
+            <div class="home-review-summary">
+                <strong>★★★★★</strong>
+                <span>Customer feedback matters to us</span>
+            </div>
+
+            <div class="home-review-grid">
+
+                <article class="home-review-card home-reveal">
+                    <div class="home-review-stars">★★★★★</div>
+                    <p>
+                        "I enjoyed my visit to Taste Avenue. The food and atmosphere
+                        made it a lovely dining experience."
+                    </p>
+                    <div class="home-review-person">
+                        <div class="home-review-avatar">LM</div>
+                        <div>
+                            <strong>Guest Review</strong>
+                            <small>Lumley, Freetown</small>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-review-card home-reveal">
+                    <div class="home-review-stars">★★★★★</div>
+                    <p>
+                        "A welcoming place to enjoy a meal with friends and family.
+                        Looking forward to visiting again."
+                    </p>
+                    <div class="home-review-person">
+                        <div class="home-review-avatar">AB</div>
+                        <div>
+                            <strong>Guest Review</strong>
+                            <small>Aberdeen, Freetown</small>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-review-card home-reveal">
+                    <div class="home-review-stars">★★★★★</div>
+                    <p>
+                        "The restaurant is a nice place to share good food and
+                        spend time together."
+                    </p>
+                    <div class="home-review-person">
+                        <div class="home-review-avatar">MT</div>
+                        <div>
+                            <strong>Guest Review</strong>
+                            <small>Murray Town, Freetown</small>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RESERVATION CALL TO ACTION -->
+    <section class="home-reservation">
+
+        <img src="images/restaurant-interior.jpg"
+             alt="Taste Avenue dining area"
+             loading="lazy">
+
+        <div class="home-container home-reservation-content">
+
+            <span class="eyebrow">Your table is waiting</span>
+
+            <h2>Book Your Table Tonight</h2>
+
+            <p>
+                Family dinner, date night or a special gathering.
+                Send your reservation request and receive confirmation through WhatsApp.
+            </p>
+
+            <form class="home-reservation-form" id="homeReservationForm">
+
+                <input type="date" id="homeBookingDate" required aria-label="Reservation date">
+
+                <select id="homeBookingTime" required aria-label="Reservation time">
+                    <option value="">Choose Time</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>3:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>5:00 PM</option>
+                    <option>6:00 PM</option>
+                    <option>7:00 PM</option>
+                    <option>8:00 PM</option>
+                    <option>9:00 PM</option>
+                    <option>10:00 PM</option>
+                </select>
+
+                <select id="homeBookingGuests" required aria-label="Number of guests">
+                    <option value="">Guests</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="7">7 Guests</option>
+                    <option value="8">8 Guests</option>
+                    <option value="More than 8">More than 8</option>
+                </select>
+
+                <button class="home-btn" type="submit">Check Availability</button>
+
+            </form>
+
+            <div class="home-reservation-details">
+                🕒 Monday – Sunday, 10:00 AM – 11:00 PM<br>
+                ☎ <a href="tel:+23274702799" style="color:white">+232 74 702799</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LOCATION AND HOURS -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="home-section-heading home-reveal">
+                <span class="eyebrow">Come visit us</span>
+                <h2>Find Taste Avenue</h2>
+                <p>We look forward to welcoming you.</p>
+            </div>
+
+            <div class="home-location-grid">
+
+                <div class="home-reveal">
+                    <iframe
+                        class="home-map"
+                        title="Map showing Goderich, Freetown, Sierra Leone"
+                        src="https://maps.google.com/maps?q=Goderich%2C%20Freetown%2C%20Sierra%20Leone&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="home-location-info home-reveal">
+                    <h3>Visit Our Restaurant</h3>
+
+                    <p>
+                        <strong>Address:</strong><br>
+                        Goderich, Freetown, Sierra Leone
+                    </p>
+
+                    <p>
+                        <strong>Landmark:</strong><br>
+                        Please contact us for the exact landmark and directions.
+                    </p>
+
+                    <p>
+                        <strong>Phone / WhatsApp:</strong><br>
+                        <a href="https://wa.me/23274702799">+232 74 702799</a>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:banguraimranmed@gmail.com">banguraimranmed@gmail.com</a>
+                    </p>
+
+                    <p>
+                        <strong>Opening Hours:</strong><br>
+                        Monday – Sunday: 10:00 AM – 11:00 PM
+                    </p>
+
+                    <div class="home-location-actions">
+                        <a class="home-btn"
+                           href="https://www.google.com/maps/search/?api=1&query=Goderich%2C%20Freetown%2C%20Sierra%20Leone"
+                           target="_blank" rel="noopener">
+                            Get Directions
+                        </a>
+
+                        <a class="home-btn"
+                           href="https://wa.me/23274702799"
+                           target="_blank" rel="noopener">
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="home-footer">
+    <div class="home-container">
+
+        <div class="home-footer-grid">
+
+            <div>
+                <a class="brand home-brand" href="index.html">
+                    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo">
+                    TASTE AVENUE
+                </a>
+
+                <p>
+                    Every Bite Tells A Story.<br>
+                    Good food and great moments shared together.
+                </p>
+
+                <div class="home-footer-socials">
+                    <a href="https://www.instagram.com/Tyllertazz/"
+                       target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+
+                    <a href="https://www.facebook.com/tyllertazz"
+                       target="_blank" rel="noopener" aria-label="Facebook">f</a>
+
+                    <a href="https://www.tiktok.com/@Tyllertazz"
+                       target="_blank" rel="noopener" aria-label="TikTok">♪</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <div class="home-footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="reservation.html">Reservation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Our Menu</h3>
+                <div class="home-footer-links">
+                    <a href="menu.html?category=rice">Rice Dishes</a>
+                    <a href="menu.html?category=grills">Grills</a>
+                    <a href="menu.html?category=seafood">Seafood</a>
+                    <a href="menu.html?category=burgers">Burgers & Fast Food</a>
+                    <a href="menu.html?category=drinks">Drinks</a>
+                    <a href="menu.html?category=desserts">Desserts</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Contact & Hours</h3>
+                <p>
+                    Phone: <a href="tel:+23274702799" style="color:white">+232 74 702799</a><br>
+                    Email: <a href="mailto:banguraimranmed@gmail.com" style="color:white">banguraimranmed@gmail.com</a><br>
+                    Location: Goderich, Freetown
+                </p>
+                <p>
+                    Monday – Sunday<br>
+                    10:00 AM – 11:00 PM
+                </p>
+            </div>
+
+        </div>
+
+        <div class="home-footer-bottom">
+            © <span id="homeCurrentYear">2026</span> Taste Avenue. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="home-floating-whatsapp"
+   href="https://wa.me/23274702799"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat with Taste Avenue on WhatsApp">
+    ☎
+</a>
+
+<!-- BACK TO TOP -->
+<button class="home-back-top" id="homeBackTop" type="button" aria-label="Back to top">
+    ↑
+</button>
+
+<script src="js/main.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    const WHATSAPP_NUMBER = "23274702799";
+
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("homeMenuToggle");
+    const navigation = document.getElementById("homeNavigation");
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navigation.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navigation.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+            menuToggle.textContent = "☰";
+        });
+    });
+
+    // HEADER SHADOW AND BACK TO TOP
+    const header = document.getElementById("homeHeader");
+    const backTop = document.getElementById("homeBackTop");
+
+    function updateScrollElements() {
+        header.classList.toggle("scrolled", window.scrollY > 30);
+        backTop.classList.toggle("show", window.scrollY > 450);
+    }
+
+    window.addEventListener("scroll", updateScrollElements, { passive: true });
+    updateScrollElements();
+
+    backTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // HERO SLIDER
+    const slides = document.querySelectorAll(".home-hero-slide");
+    const dots = document.querySelectorAll("#homeSliderDots button");
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        showSlide((currentSlide + 1) % slides.length);
+    }
+
+    function restartSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(nextSlide, 5000);
+    }
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            restartSlider();
+        });
+    });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        restartSlider();
+    }
+
+    // OPENING HOURS: SIERRA LEONE LOCAL TIME
+    function updateHomeOpeningStatus() {
+        const status = document.getElementById("homeOpenStatus");
+
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Freetown",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(new Date());
+
+        const hour = Number(parts.find(part => part.type === "hour").value);
+        const minute = Number(parts.find(part => part.type === "minute").value);
+        const now = hour * 60 + minute;
+
+        const openTime = 10 * 60;
+        const closeTime = 23 * 60;
+
+        const isOpen = now >= openTime && now < closeTime;
+
+        status.classList.toggle("open", isOpen);
+        status.classList.toggle("closed", !isOpen);
+
+        status.innerHTML = isOpen
+            ? '<span class="home-status-dot"></span> Open Now'
+            : '<span class="home-status-dot"></span> Closed';
+    }
+
+    updateHomeOpeningStatus();
+    setInterval(updateHomeOpeningStatus, 60000);
+
+    // SCROLL REVEAL
+    const revealElements = document.querySelectorAll(".home-reveal");
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+        revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // COUNTER ANIMATION
+    const counters = document.querySelectorAll(".home-counter strong");
+
+    function animateCounter(counter) {
+        const target = Number(counter.dataset.count);
+        const decimals = Number(counter.dataset.decimals || 0);
+        const suffix = counter.dataset.suffix || "";
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function updateCounter(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = target * eased;
+
+            counter.textContent = value.toFixed(decimals) + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+
+    if ("IntersectionObserver" in window) {
+        const counterObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+    } else {
+        counters.forEach(counter => animateCounter(counter));
+    }
+
+    // COUNTDOWN TO NEXT SUNDAY AT 11:00 PM SIERRA LEONE TIME
+    function getNextSundayDeadline() {
+        const now = new Date();
+
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Freetown",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(now);
+
+        const values = {};
+        parts.forEach(part => {
+            values[part.type] = Number(part.value);
+        });
+
+        const localNow = new Date(Date.UTC(
+            values.year,
+            values.month - 1,
+            values.day,
+            values.hour,
+            values.minute,
+            values.second
+        ));
+
+        let daysUntilSunday = (7 - localNow.getUTCDay()) % 7;
+
+        let deadline = new Date(localNow);
+        deadline.setUTCDate(deadline.getUTCDate() + daysUntilSunday);
+        deadline.setUTCHours(23, 0, 0, 0);
+
+        if (deadline <= localNow) {
+            deadline.setUTCDate(deadline.getUTCDate() + 7);
+        }
+
+        return deadline.getTime() - localNow.getTime() + now.getTime();
+    }
+
+    let offerDeadline = getNextSundayDeadline();
+
+    function updateCountdown() {
+        let difference = Math.max(0, offerDeadline - Date.now());
+
+        const days = Math.floor(difference / 86400000);
+        difference %= 86400000;
+
+        const hours = Math.floor(difference / 3600000);
+        difference %= 3600000;
+
+        const minutes = Math.floor(difference / 60000);
+        const seconds = Math.floor((difference % 60000) / 1000);
+
+        document.getElementById("offerDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("offerHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("offerMinutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("offerSeconds").textContent = String(seconds).padStart(2, "0");
+
+        if (offerDeadline <= Date.now()) {
+            offerDeadline = getNextSundayDeadline();
+        }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RESERVATION TEASER FORM
+    const bookingDate = document.getElementById("homeBookingDate");
+    const bookingForm = document.getElementById("homeReservationForm");
+
+    const today = new Date();
+    const todayString = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    bookingDate.min = todayString;
+
+    bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const date = bookingDate.value;
+        const time = document.getElementById("homeBookingTime").value;
+        const guests = document.getElementById("homeBookingGuests").value;
+
+        if (!date || !time || !guests) {
+            alert("Please select a date, time and number of guests.");
+            return;
+        }
+
+        if (date < todayString) {
+            alert("Please choose today or a future date.");
+            return;
+        }
+
+        const booking = {
+            date: date,
+            time: time,
+            guests: guests,
+            savedAt: new Date().toISOString()
+        };
+
+        try {
+            localStorage.setItem("tasteAvenueHomeReservation", JSON.stringify(booking));
+        } catch (error) {
+            console.warn("Reservation details could not be saved.", error);
+        }
+
+        window.location.href = "reservation.html";
+    });
+
+    // CURRENT YEAR
+    document.getElementById("homeCurrentYear").textContent =
+        new Date().getFullYear();
+
+})();
+</script>
+
+</body>
+</html>
