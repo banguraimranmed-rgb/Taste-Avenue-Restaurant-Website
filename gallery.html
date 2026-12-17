@@ -1,7 +1,1413 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Taste Avenue restaurant — good food, warm hospitality and memorable dining in Goderich, Freetown."><title>Gallery | Taste Avenue</title><link rel="stylesheet" href="css/style.css"></head><body><header class="header"><div class="container nav"><a class="brand" href="index.html">
-    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html" class="">Home</a><a href="about.html" class="">About Us</a><a href="menu.html" class="">Menu</a><a href="reservation.html" class="">Reservation</a><a href="gallery.html" class="active">Gallery</a><a href="contact.html" class="">Contact</a><a class="nav-book" href="reservation.html">Book a Table</a></nav></div></header><main><section class="page-hero"><div class="container"><div class="crumb">Home / Gallery</div><span class="eyebrow">Our gallery</span><h1>A Taste of What We Do</h1><p>Explore our delicious dishes, beautiful spaces and unforgettable moments.</p></div></section><section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Food gallery</span><h2>Good Food, Great Moments</h2></div><div class="gallery-grid"><img class="wide" src="images/fried-rice.jpg" alt="Taste Avenue fried rice"><img src="images/burger.jpg" alt="Beef burger"><img src="images/pizza.jpg" alt="Fresh pizza"><img src="images/restaurant-interior.jpg" alt="Restaurant dining room"><img class="wide" src="images/restaurant-hero.jpg" alt="Warm restaurant interior"><img src="images/fried-rice.jpg" alt="Rice meal"><img src="images/pizza.jpg" alt="Pizza close-up"><img src="images/burger.jpg" alt="Burger close-up"></div></div></section><section class="banner"><h2>Make your next visit special</h2><a class="btn gold" href="reservation.html">Book a Table</a></section></main><footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html">
-    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
-    TASTE AVENUE
-</a><p style="margin-top:12px">Every Bite Tells A Story.<br>Good food and great moments shared together.</p></div><div><h3>Contact Us</h3><p>Phone: 078555189<br>Email: hello@tasteavenue.example<br>Location: Goderich, Freetown</p></div><div><h3>Follow Us</h3><div class="socials"><a href="#">f</a><a href="#">◎</a><a href="#">▶</a><a href="#">♪</a></div></div></div><div class="copyright">© 2026 Taste Avenue. All Rights Reserved.</div></div></footer><script src="js/main.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the food, atmosphere and special moments at Taste Avenue, Goderich, Freetown.">
+<title>Gallery | Taste Avenue</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+    --gallery-primary: #123b63;
+    --gallery-gold: #c89b45;
+    --gallery-dark: #101820;
+    --gallery-muted: #697586;
+    --gallery-radius: 16px;
+}
+
+.gallery-hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(5,15,25,.83), rgba(5,15,25,.35)),
+        url("images/restaurant-hero.jpg") center/cover no-repeat;
+}
+
+.gallery-hero-content {
+    padding: 75px 0;
+    animation: galleryFade .8s ease both;
+}
+
+.gallery-hero .crumb {
+    color: #eee;
+    margin-bottom: 15px;
+}
+
+.gallery-hero .eyebrow {
+    color: #f0c878;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.gallery-hero h1 {
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin: 12px 0;
+}
+
+.gallery-hero p {
+    color: #f3f3f3;
+    max-width: 620px;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.gallery-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.gallery-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: var(--gallery-primary);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.gallery-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.gallery-btn.gold {
+    background: var(--gallery-gold);
+    color: #171717;
+}
+
+.gallery-btn.outline {
+    background: transparent;
+    border-color: white;
+    color: white;
+}
+
+.gallery-section {
+    padding: 75px 0;
+}
+
+.gallery-section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.gallery-section-heading .eyebrow {
+    color: var(--gallery-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.gallery-section-heading h2 {
+    margin: 9px 0;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.gallery-section-heading p {
+    color: var(--gallery-muted);
+    line-height: 1.7;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.signature-card {
+    overflow: hidden;
+    border-radius: var(--gallery-radius);
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.signature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 17px 38px rgba(0,0,0,.13);
+}
+
+.signature-card img {
+    display: block;
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+}
+
+.signature-content {
+    padding: 22px;
+}
+
+.signature-content h3 {
+    margin: 0 0 9px;
+}
+
+.signature-content p {
+    color: var(--gallery-muted);
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.signature-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.signature-price {
+    font-weight: 800;
+    color: var(--gallery-primary);
+}
+
+.signature-stars,
+.review-stars {
+    color: #e5a52b;
+    letter-spacing: 2px;
+}
+
+.signature-content .gallery-btn {
+    width: 100%;
+}
+
+.gallery-main-section {
+    background: #f5f7fa;
+}
+
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.gallery-filter {
+    min-height: 43px;
+    padding: 9px 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 30px;
+    background: white;
+    color: #344054;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.gallery-filter:hover,
+.gallery-filter.active {
+    background: var(--gallery-primary);
+    border-color: var(--gallery-primary);
+    color: white;
+}
+
+.masonry-grid {
+    columns: 4;
+    column-gap: 15px;
+}
+
+.gallery-item {
+    display: block;
+    width: 100%;
+    margin: 0 0 15px;
+    break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    cursor: pointer;
+    background: #e7ebef;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    animation: itemAppear .35s ease both;
+}
+
+.gallery-item.hidden {
+    display: none;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+    transform: scale(1.07);
+}
+
+.gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+    color: white;
+    background: linear-gradient(transparent 35%, rgba(0,0,0,.82));
+    opacity: .88;
+    transition: .3s;
+}
+
+.gallery-item:hover .gallery-item-overlay,
+.gallery-item:focus-visible .gallery-item-overlay {
+    opacity: 1;
+}
+
+.gallery-item-title {
+    font-size: 1rem;
+    font-weight: 800;
+    transform: translateY(8px);
+    transition: .3s;
+}
+
+.gallery-item-category {
+    font-size: .76rem;
+    margin-top: 5px;
+    color: #f4d49c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gallery-item:hover .gallery-item-title {
+    transform: translateY(0);
+}
+
+.gallery-item-eye {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    color: var(--gallery-primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: .3s;
+}
+
+.gallery-item:hover .gallery-item-eye {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.gallery-empty {
+    display: none;
+    text-align: center;
+    color: var(--gallery-muted);
+    padding: 25px;
+}
+
+.moments-section {
+    background: white;
+}
+
+.moments-row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 8px 3px 20px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.moments-row::-webkit-scrollbar {
+    display: none;
+}
+
+.moment-card {
+    flex: 0 0 270px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #f5f7fa;
+    box-shadow: 0 7px 23px rgba(0,0,0,.07);
+}
+
+.moment-card img {
+    width: 100%;
+    height: 180px;
+    display: block;
+    object-fit: cover;
+}
+
+.moment-card div {
+    padding: 17px;
+}
+
+.moment-card h3 {
+    margin: 0 0 7px;
+    font-size: 1.08rem;
+}
+
+.moment-card p {
+    color: var(--gallery-muted);
+    line-height: 1.5;
+    margin: 0;
+    font-size: .9rem;
+}
+
+.instagram-section {
+    background: #f5f7fa;
+}
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 55px;
+}
+
+.instagram-photo {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 1;
+}
+
+.instagram-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .35s;
+}
+
+.instagram-photo:hover img {
+    transform: scale(1.1);
+}
+
+.instagram-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 2rem;
+    opacity: 0;
+    transition: .25s;
+}
+
+.instagram-photo:hover .instagram-overlay {
+    opacity: 1;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    padding: 24px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+.review-card p {
+    color: var(--gallery-muted);
+    line-height: 1.7;
+}
+
+.review-card h4 {
+    margin: 15px 0 0;
+}
+
+.gallery-cta {
+    padding: 90px 20px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(5,15,25,.76), rgba(5,15,25,.76)),
+        url("images/restaurant-interior.jpg") center/cover no-repeat;
+}
+
+.gallery-cta h2 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0 0 13px;
+}
+
+.gallery-cta p {
+    color: #f0f0f0;
+    margin-bottom: 25px;
+}
+
+.gallery-cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(4,9,15,.96);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 25px 25px;
+}
+
+.lightbox.open {
+    display: flex;
+    animation: galleryFade .2s ease;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 17px;
+    right: 23px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.lightbox-content {
+    width: min(100%, 1000px);
+    max-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(230px, .65fr);
+    gap: 25px;
+    align-items: center;
+}
+
+.lightbox-image-wrap {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.lightbox-info {
+    padding: 15px;
+}
+
+.lightbox-info h2 {
+    color: white;
+    margin: 8px 0;
+}
+
+.lightbox-info p {
+    color: #cbd3dc;
+    line-height: 1.7;
+}
+
+.lightbox-category {
+    color: #f0c878;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: .8rem;
+}
+
+.lightbox-counter {
+    color: #b8c2ce;
+    margin-top: 15px;
+    font-size: .9rem;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.lightbox-prev {
+    left: 12px;
+}
+
+.lightbox-next {
+    right: 12px;
+}
+
+.lightbox-nav:hover,
+.lightbox-close:hover {
+    background: var(--gallery-gold);
+    color: #111;
+}
+
+@keyframes galleryFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes itemAppear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1000px) {
+    .masonry-grid {
+        columns: 3;
+    }
+
+    .instagram-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .gallery-hero {
+        min-height: 390px;
+    }
+
+    .gallery-section {
+        padding: 55px 0;
+    }
+
+    .signature-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .masonry-grid {
+        columns: 2;
+        column-gap: 9px;
+    }
+
+    .gallery-item {
+        margin-bottom: 9px;
+        border-radius: 9px;
+    }
+
+    .gallery-item-overlay {
+        padding: 10px;
+    }
+
+    .gallery-item-title {
+        font-size: .88rem;
+    }
+
+    .gallery-item-category {
+        font-size: .66rem;
+    }
+
+    .gallery-item-eye {
+        display: none;
+    }
+
+    .lightbox-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+    }
+
+    .lightbox-image {
+        max-height: 53vh;
+    }
+
+    .lightbox-info {
+        width: 100%;
+        padding: 8px 5px;
+    }
+
+    .lightbox-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .lightbox-info p {
+        font-size: .9rem;
+        margin: 6px 0;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .gallery-cta {
+        padding: 65px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .masonry-grid {
+        columns: 2;
+    }
+
+    .gallery-hero-buttons .gallery-btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
+            TASTE AVENUE
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="menu.html">Menu</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a class="nav-book" href="reservation.html">Book a Table</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="gallery-hero">
+    <div class="container gallery-hero-content">
+        <div class="crumb">Home / Gallery</div>
+        <span class="eyebrow">Welcome to Taste Avenue</span>
+        <h1>Our Gallery</h1>
+        <p>A taste of Taste Avenue - Fresh food, beautiful moments and unforgettable dining experiences in Goderich, Freetown.</p>
+
+        <div class="gallery-hero-buttons">
+            <a href="menu.html" class="gallery-btn gold">View Menu</a>
+            <a href="reservation.html" class="gallery-btn outline">Reserve a Table</a>
+        </div>
+    </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section class="gallery-section">
+    <div class="container">
+        <div class="gallery-section-heading">
+            <span class="eyebrow">Made with passion</span>
+            <h2>Our Signature Dishes</h2>
+            <p>Discover some of the delicious meals and flavours waiting for you at Taste Avenue.</p>
+        </div>
+
+        <div class="signature-grid">
+
+            <article class="signature-card">
+                <img src="images/fried-rice.jpg" alt="Taste Avenue fried rice" loading="lazy">
+                <div class="signature-content">
+                    <h3>Special Fried Rice</h3>
+                    <p>Deliciously prepared rice with a rich blend of flavours and fresh ingredients.</p>
+                    <div class="signature-meta">
+                        <span class="signature-price">See menu for price</span>
+                        <span class="signature-stars">★★★★★</span>
+                    </div>
+                    <a href="menu.html" class="gallery-btn">Order Now</a>
+                </div>
+            </article>
+
+            <article class="signature-card">
+                <img src="images/burger.jpg" alt="Taste Avenue beef burger" loading="lazy">
+                <div class="signature-content">
+                    <h3>Classic Beef Burger</h3>
+                    <p>A satisfying burger experience with delicious flavours in every bite.</p>
+                    <div class="signature-meta">
+                        <span class="signature-price">See menu for price</span>
+                        <span class="signature-stars">★★★★★</span>
+                    </div>
+                    <a href="menu.html" class="gallery-btn">Order Now</a>
+                </div>
+            </article>
+
+            <article class="signature-card">
+                <img src="images/pizza.jpg" alt="Taste Avenue pizza" loading="lazy">
+                <div class="signature-content">
+                    <h3>Freshly Baked Pizza</h3>
+                    <p>Enjoy a delicious pizza made for sharing with friends and family.</p>
+                    <div class="signature-meta">
+                        <span class="signature-price">See menu for price</span>
+                        <span class="signature-stars">★★★★★</span>
+                    </div>
+                    <a href="menu.html" class="gallery-btn">Order Now</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- FILTERABLE GALLERY -->
+<section class="gallery-section gallery-main-section">
+    <div class="container">
+        <div class="gallery-section-heading">
+            <span class="eyebrow">Explore our collection</span>
+            <h2>Good Food, Great Moments</h2>
+            <p>Take a closer look at our dishes, drinks, restaurant atmosphere and special occasions.</p>
+        </div>
+
+        <div class="gallery-filters" aria-label="Gallery categories">
+            <button class="gallery-filter active" data-filter="all">All</button>
+            <button class="gallery-filter" data-filter="food">Food</button>
+            <button class="gallery-filter" data-filter="drinks">Drinks</button>
+            <button class="gallery-filter" data-filter="interior">Interior</button>
+            <button class="gallery-filter" data-filter="events">Events</button>
+            <button class="gallery-filter" data-filter="team">Our Team</button>
+            <button class="gallery-filter" data-filter="exterior">Exterior</button>
+        </div>
+
+        <div class="masonry-grid" id="galleryGrid">
+
+            <!-- FOOD: 8 ITEMS -->
+            <button class="gallery-item" data-category="food"
+                data-title="Special Fried Rice"
+                data-description="A delicious rice meal prepared with a blend of fresh ingredients and flavour."
+                data-image="images/fried-rice.jpg">
+                <img src="images/fried-rice.jpg" alt="Special fried rice" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Special Fried Rice</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Classic Beef Burger"
+                data-description="A tasty burger experience made for a satisfying meal."
+                data-image="images/burger.jpg">
+                <img src="images/burger.jpg" alt="Classic beef burger" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Classic Beef Burger</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Fresh Pizza"
+                data-description="A delicious pizza prepared for sharing."
+                data-image="images/pizza.jpg">
+                <img src="images/pizza.jpg" alt="Fresh pizza" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Fresh Pizza</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Gourmet Food Platter"
+                data-description="A colourful food presentation with fresh ingredients."
+                data-image="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Gourmet food platter" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Gourmet Food Platter</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Delicious Pasta"
+                data-description="A beautifully presented pasta dish."
+                data-image="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Delicious pasta" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Delicious Pasta</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Grilled Meal"
+                data-description="A delicious grilled meal with rich presentation."
+                data-image="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Grilled meal" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Grilled Meal</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Fresh Salad"
+                data-description="A fresh and colourful salad presentation."
+                data-image="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="Fresh salad" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Fresh Salad</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="food"
+                data-title="Delicious Dessert"
+                data-description="A sweet finish to a memorable dining experience."
+                data-image="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85" alt="Delicious dessert" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Delicious Dessert</span><span class="gallery-item-category">Food</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <!-- DRINKS: 4 ITEMS -->
+            <button class="gallery-item" data-category="drinks"
+                data-title="Fresh Juice"
+                data-description="A refreshing drink for a relaxing restaurant visit."
+                data-image="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85" alt="Fresh juice" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Fresh Juice</span><span class="gallery-item-category">Drinks</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="drinks"
+                data-title="Refreshing Smoothie"
+                data-description="A colourful and refreshing smoothie."
+                data-image="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=85" alt="Refreshing smoothie" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Refreshing Smoothie</span><span class="gallery-item-category">Drinks</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="drinks"
+                data-title="Cold Refreshment"
+                data-description="A chilled drink to complement your meal."
+                data-image="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85" alt="Cold refreshment" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Cold Refreshment</span><span class="gallery-item-category">Drinks</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="drinks"
+                data-title="Fresh Lemon Drink"
+                data-description="A refreshing citrus drink."
+                data-image="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85" alt="Fresh lemon drink" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Fresh Lemon Drink</span><span class="gallery-item-category">Drinks</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <!-- INTERIOR: 4 ITEMS -->
+            <button class="gallery-item" data-category="interior"
+                data-title="Restaurant Dining Room"
+                data-description="A welcoming space for friends, families and memorable meals."
+                data-image="images/restaurant-interior.jpg">
+                <img src="images/restaurant-interior.jpg" alt="Restaurant dining room" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Restaurant Dining Room</span><span class="gallery-item-category">Interior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="interior"
+                data-title="Warm Dining Atmosphere"
+                data-description="A comfortable atmosphere for a relaxed dining experience."
+                data-image="images/restaurant-hero.jpg">
+                <img src="images/restaurant-hero.jpg" alt="Warm restaurant interior" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Warm Dining Atmosphere</span><span class="gallery-item-category">Interior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="interior"
+                data-title="Elegant Restaurant Setting"
+                data-description="Thoughtfully arranged dining spaces for our guests."
+                data-image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Elegant restaurant setting" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Elegant Restaurant Setting</span><span class="gallery-item-category">Interior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="interior"
+                data-title="Beautiful Table Setting"
+                data-description="A welcoming table setting ready for your visit."
+                data-image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Beautiful table setting" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Beautiful Table Setting</span><span class="gallery-item-category">Interior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <!-- EVENTS: 4 ITEMS -->
+            <button class="gallery-item" data-category="events"
+                data-title="Birthday Celebration"
+                data-description="Celebrate your special moments with great food and company."
+                data-image="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85" alt="Birthday celebration" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Birthday Celebration</span><span class="gallery-item-category">Events</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="events"
+                data-title="Family Dinner"
+                data-description="Enjoy quality time and memorable meals with family."
+                data-image="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="Family dinner event" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Family Dinner</span><span class="gallery-item-category">Events</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="events"
+                data-title="Special Evening"
+                data-description="A special evening shared with friends and loved ones."
+                data-image="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85" alt="Special evening event" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Special Evening</span><span class="gallery-item-category">Events</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="events"
+                data-title="Celebration Moments"
+                data-description="Making every gathering an opportunity for great memories."
+                data-image="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Celebration moments" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Celebration Moments</span><span class="gallery-item-category">Events</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <!-- OUR TEAM: 2 ITEMS -->
+            <button class="gallery-item" data-category="team"
+                data-title="Our Hospitality Team"
+                data-description="The people who help make every visit welcoming."
+                data-image="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Hospitality team" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Our Hospitality Team</span><span class="gallery-item-category">Our Team</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="team"
+                data-title="Behind the Scenes"
+                data-description="Care and attention go into preparing every dining experience."
+                data-image="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=85" alt="Restaurant kitchen team" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Behind the Scenes</span><span class="gallery-item-category">Our Team</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <!-- EXTERIOR: 2 ITEMS -->
+            <button class="gallery-item" data-category="exterior"
+                data-title="Restaurant Entrance"
+                data-description="A warm welcome awaits you at Taste Avenue."
+                data-image="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85" alt="Restaurant exterior" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Restaurant Entrance</span><span class="gallery-item-category">Exterior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+            <button class="gallery-item" data-category="exterior"
+                data-title="Outdoor Dining Space"
+                data-description="Enjoy a relaxed atmosphere in a welcoming outdoor setting."
+                data-image="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=900&q=85">
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=900&q=85" alt="Outdoor restaurant space" loading="lazy">
+                <span class="gallery-item-overlay"><span class="gallery-item-title">Outdoor Dining Space</span><span class="gallery-item-category">Exterior</span></span>
+                <span class="gallery-item-eye">＋</span>
+            </button>
+
+        </div>
+
+        <p class="gallery-empty" id="galleryEmpty">No photos found in this category.</p>
+    </div>
+</section>
+
+<!-- MOMENTS / EVENTS STRIP -->
+<section class="gallery-section moments-section">
+    <div class="container">
+        <div class="gallery-section-heading">
+            <span class="eyebrow">Celebrate with us</span>
+            <h2>Moments at Taste Avenue</h2>
+            <p>From everyday dining to unforgettable celebrations, every moment deserves something special.</p>
+        </div>
+
+        <div class="moments-row" id="momentsRow">
+            <article class="moment-card">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=85" alt="Birthday celebration" loading="lazy">
+                <div><h3>Birthday Celebration</h3><p>Make your birthday memorable with delicious food and great company.</p></div>
+            </article>
+
+            <article class="moment-card">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=85" alt="Family dinner" loading="lazy">
+                <div><h3>Family Dinner</h3><p>Bring everyone together around a table filled with good food.</p></div>
+            </article>
+
+            <article class="moment-card">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85" alt="VIP dining" loading="lazy">
+                <div><h3>VIP Night</h3><p>Enjoy a special dining experience in a comfortable setting.</p></div>
+            </article>
+
+            <article class="moment-card">
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=85" alt="Date night" loading="lazy">
+                <div><h3>Date Night</h3><p>Share a beautiful evening with someone special.</p></div>
+            </article>
+
+            <article class="moment-card">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=85" alt="Live music event" loading="lazy">
+                <div><h3>Live Music</h3><p>Enjoy good company and memorable entertainment.</p></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- INSTAGRAM AND REVIEWS -->
+<section class="gallery-section instagram-section">
+    <div class="container">
+        <div class="gallery-section-heading">
+            <span class="eyebrow">Stay connected</span>
+            <h2>Follow Our Moments</h2>
+            <p>Discover food, people and moments from the Taste Avenue experience.</p>
+        </div>
+
+        <div class="instagram-grid">
+            <a href="menu.html" class="instagram-photo"><img src="images/fried-rice.jpg" alt="Fried rice" loading="lazy"><span class="instagram-overlay">◎</span></a>
+            <a href="menu.html" class="instagram-photo"><img src="images/burger.jpg" alt="Burger" loading="lazy"><span class="instagram-overlay">◎</span></a>
+            <a href="menu.html" class="instagram-photo"><img src="images/pizza.jpg" alt="Pizza" loading="lazy"><span class="instagram-overlay">◎</span></a>
+            <a href="gallery.html" class="instagram-photo"><img src="images/restaurant-interior.jpg" alt="Restaurant interior" loading="lazy"><span class="instagram-overlay">◎</span></a>
+            <a href="gallery.html" class="instagram-photo"><img src="images/restaurant-hero.jpg" alt="Restaurant atmosphere" loading="lazy"><span class="instagram-overlay">◎</span></a>
+            <a href="gallery.html" class="instagram-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=85" alt="Food platter" loading="lazy"><span class="instagram-overlay">◎</span></a>
+        </div>
+
+        <div class="gallery-section-heading">
+            <span class="eyebrow">Guest experiences</span>
+            <h2>What Guests Love About Us</h2>
+            <p>Every visit is an opportunity to create a memorable experience.</p>
+        </div>
+
+        <!-- Replace these sample reviews with genuine customer reviews before publication. -->
+        <div class="review-grid">
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>"A lovely place to enjoy good food and spend quality time. The atmosphere is welcoming."</p>
+                <h4>Restaurant Guest</h4>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>"The food presentation and dining experience made our visit special. Looking forward to coming again."</p>
+                <h4>Happy Customer</h4>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>"A comfortable place for family and friends. Great for sharing memorable moments."</p>
+                <h4>Valued Guest</h4>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="gallery-cta">
+    <div class="container">
+        <h2>Hungry Now? Taste It For Real.</h2>
+        <p>Good food, warm hospitality and memorable moments are waiting for you.</p>
+
+        <div class="gallery-cta-buttons">
+            <a class="gallery-btn gold"
+               href="https://wa.me/23274702799?text=Hello%2C%20I%20want%20to%20place%20an%20order."
+               target="_blank" rel="noopener">
+                Order on WhatsApp
+            </a>
+
+            <a class="gallery-btn outline" href="reservation.html">
+                Reserve Your Table
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- LIGHTBOX VIEWER -->
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery photo viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery">×</button>
+
+    <div class="lightbox-content">
+        <div class="lightbox-image-wrap">
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+            <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+        </div>
+
+        <div class="lightbox-info">
+            <span class="lightbox-category" id="lightboxCategory"></span>
+            <h2 id="lightboxTitle"></h2>
+            <p id="lightboxDescription"></p>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+            <a href="menu.html" class="gallery-btn gold" id="lightboxOrder" style="display:none;margin-top:18px">
+                Order This Dish
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a class="brand" href="index.html">
+                    <img src="images/taste avenue logo.png" alt="Taste Avenue Logo" class="brand-logo">
+                    TASTE AVENUE
+                </a>
+                <p style="margin-top:12px">
+                    Every Bite Tells A Story.<br>
+                    Good food and great moments shared together.
+                </p>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>
+                    Phone: 074702799<br>
+                    Email: hello@tasteavenue.example<br>
+                    Location: Goderich, Freetown
+                </p>
+            </div>
+
+            <div>
+                <h3>Follow Us</h3>
+                <div class="socials">
+                    <a href="#">f</a>
+                    <a href="#">◎</a>
+                    <a href="#">▶</a>
+                    <a href="#">♪</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 Taste Avenue. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    // AUTOMATIC IMAGE FALLBACK
+    // If an online image fails, use an image already in the project.
+    document.querySelectorAll("img").forEach(function (img) {
+        img.addEventListener("error", function () {
+            if (this.dataset.fallbackApplied) return;
+
+            this.dataset.fallbackApplied = "true";
+
+            const galleryItem = this.closest(".gallery-item");
+            const category = galleryItem
+                ? galleryItem.dataset.category
+                : "";
+
+            let fallback = "images/restaurant-interior.jpg";
+
+            if (category === "food" || category === "drinks") {
+                fallback = "images/fried-rice.jpg";
+            } else if (category === "exterior") {
+                fallback = "images/restaurant-hero.jpg";
+            } else if (category === "interior" || category === "events" || category === "team") {
+                fallback = "images/restaurant-interior.jpg";
+            }
+
+            this.src = fallback;
+        });
+
+});
+
+    const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+    const filterButtons = document.querySelectorAll(".gallery-filter");
+    const galleryEmpty = document.getElementById("galleryEmpty");
+
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDescription = document.getElementById("lightboxDescription");
+    const lightboxCategory = document.getElementById("lightboxCategory");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const lightboxOrder = document.getElementById("lightboxOrder");
+
+    let activeItems = galleryItems.slice();
+    let currentIndex = 0;
+    let touchStartX = 0;
+
+    // FILTER GALLERY WITHOUT RELOADING.
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+
+            filterButtons.forEach(item => item.classList.remove("active"));
+            button.classList.add("active");
+
+            let visibleCount = 0;
+
+            galleryItems.forEach(item => {
+                const matches =
+                    filter === "all" || item.dataset.category === filter;
+
+                item.classList.toggle("hidden", !matches);
+
+                if (matches) {
+                    visibleCount++;
+                    item.style.animation = "none";
+                    void item.offsetWidth;
+                    item.style.animation = "";
+                }
+            });
+
+            galleryEmpty.style.display = visibleCount ? "none" : "block";
+
+            activeItems = galleryItems.filter(item => !item.classList.contains("hidden"));
+        });
+    });
+
+    // LIGHTBOX CONTENT.
+    function updateLightbox() {
+        const item = activeItems[currentIndex];
+
+        if (!item) return;
+
+        const category = item.dataset.category;
+
+        const thumbnail = item.querySelector("img");
+lightboxImage.src = thumbnail ? thumbnail.src : item.dataset.image;
+        lightboxImage.alt = item.dataset.title;
+        lightboxTitle.textContent = item.dataset.title;
+        lightboxDescription.textContent = item.dataset.description;
+        lightboxCategory.textContent = category;
+        lightboxCounter.textContent =
+            (currentIndex + 1) + " / " + activeItems.length;
+
+        lightboxOrder.style.display =
+            category === "food" || category === "drinks"
+                ? "inline-flex"
+                : "none";
+    }
+
+    function openLightbox(item) {
+        activeItems = galleryItems.filter(
+            galleryItem => !galleryItem.classList.contains("hidden")
+        );
+
+        currentIndex = activeItems.indexOf(item);
+
+        if (currentIndex < 0) return;
+
+        updateLightbox();
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    function nextPhoto() {
+        currentIndex = (currentIndex + 1) % activeItems.length;
+        updateLightbox();
+    }
+
+    function previousPhoto() {
+        currentIndex =
+            (currentIndex - 1 + activeItems.length) % activeItems.length;
+        updateLightbox();
+    }
+
+    galleryItems.forEach(item => {
+        item.addEventListener("click", () => openLightbox(item));
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxNext").addEventListener("click", nextPhoto);
+    document.getElementById("lightboxPrev").addEventListener("click", previousPhoto);
+
+    // Close only when the dark background itself is clicked.
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    // KEYBOARD CONTROLS.
+    document.addEventListener("keydown", event => {
+        if (!lightbox.classList.contains("open")) return;
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") nextPhoto();
+        if (event.key === "ArrowLeft") previousPhoto();
+    });
+
+    // MOBILE SWIPE SUPPORT.
+    lightbox.addEventListener("touchstart", event => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", event => {
+        const touchEndX = event.changedTouches[0].screenX;
+        const difference = touchEndX - touchStartX;
+
+        if (Math.abs(difference) < 50) return;
+
+        if (difference < 0) {
+            nextPhoto();
+        } else {
+            previousPhoto();
+        }
+    }, { passive: true });
+
+    // DRAG / SCROLL EVENT STRIP.
+    const momentsRow = document.getElementById("momentsRow");
+    let isDragging = false;
+    let dragStartX = 0;
+    let initialScroll = 0;
+
+    momentsRow.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch") return;
+
+        isDragging = true;
+        dragStartX = event.clientX;
+        initialScroll = momentsRow.scrollLeft;
+        momentsRow.setPointerCapture(event.pointerId);
+    });
+
+    momentsRow.addEventListener("pointermove", event => {
+        if (!isDragging) return;
+
+        const distance = event.clientX - dragStartX;
+        momentsRow.scrollLeft = initialScroll - distance;
+    });
+
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
+        momentsRow.addEventListener(type, () => {
+            isDragging = false;
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>
