@@ -1387,24 +1387,145 @@
                 scroll-behavior: auto !important;
             }
         }
+
+
+/* =========================================
+   TASTE AVENUE - REFERENCE HEADER DESIGN
+========================================= */
+
+.home-header {
+    background: #082D22 !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.home-header-inner {
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.home-brand {
+    color: #ffffff !important;
+    font-size: 1.55rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.home-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.home-nav a {
+    color: #ffffff !important;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: color .25s ease;
+}
+
+.home-nav a:hover,
+.home-nav a.active {
+    color: #D6AD51 !important;
+}
+
+.home-nav .home-order-link {
+    background: #D6AD51 !important;
+    color: #082D22 !important;
+    padding: 17px 25px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.home-nav .home-order-link:hover {
+    background: #E8C36B !important;
+    color: #082D22 !important;
+}
+
+.home-menu-toggle {
+    background: transparent !important;
+    color: white !important;
+    border: 1px solid rgba(255,255,255,.4) !important;
+}
+
+@media (max-width: 760px) {
+    .home-header-inner {
+        min-height: 75px;
+    }
+
+    .home-nav {
+        background: #082D22 !important;
+    }
+
+    .home-nav a {
+        color: white !important;
+        border-bottom-color: rgba(255,255,255,.15) !important;
+    }
+
+    .home-nav a:hover,
+    .home-nav a.active {
+        color: #D6AD51 !important;
+    }
+
+
+
+/* =========================================
+   NAVIGATION LINKS - MATCH REFERENCE IMAGE
+   Keep existing header layout unchanged
+========================================= */
+
+/* Normal navigation links */
+.home-nav a:not(.home-order-link) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 8px 0 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Hover and active navigation links */
+.home-nav a:not(.home-order-link):hover,
+.home-nav a:not(.home-order-link).active {
+    background: transparent !important;
+    color: #D6AD51 !important;
+}
+
+/* Only Book a Table should look like a button */
+.home-nav a.home-order-link {
+    background: #D6AD51 !important;
+    color: #173F32 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 11px !important;
+    padding: 19px 25px !important;
+    text-decoration: none !important;
+}
+
+/* Book a Table hover */
+.home-nav a.home-order-link:hover {
+    background: #E8C36B !important;
+    color: #173F32 !important;
+}
+
+
     </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
-<div class="home-topbar">
-    <div class="home-container home-topbar-inner">
-        <div class="home-topbar-group">
-            <span>🕒 Monday – Sunday: 10:00 AM – 11:00 PM</span>
-            <span>📍 Goderich, Freetown</span>
-        </div>
-
-        <div class="home-topbar-group">
-            <a href="tel:+23274702799">☎ +232 74 702799</a>
-        </div>
-    </div>
-</div>
 
 <!-- HEADER -->
 <header class="home-header" id="homeHeader">
@@ -1422,14 +1543,17 @@
             ☰
         </button>
 
-        <nav class="home-nav" id="homeNavigation">
-            <a href="index.html" class="active">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="reservation.html">Reservation</a>
-            <a href="contact.html">Contact</a>
-            <a href="menu.html" class="home-order-link">Order Now</a>
-        </nav>
+
+<nav class="home-nav" id="homeNavigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservation.html">Reservation</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html" class="home-order-link">Book a Table</a>
+</nav>
+
 
     </div>
 </header>
@@ -1465,12 +1589,11 @@
 
                 <span class="eyebrow">Welcome to Taste Avenue</span>
 
-                <h1>TASTE FRESH.<br>LIVE FULLY.</h1>
+                <h1>GOOD FOOD.<br>GOOD MOMENT.</h1>
 
                 <p>
-                    Order your favourite dishes on WhatsApp or reserve your
-                    table in less than 1 minute. Enjoy delicious food, warm
-                    hospitality and memorable moments at Taste Avenue.
+                   Discover delicious meals, warm hospitality and memorable dining
+                    experiences.Every visit is a reason to gather, shear and enjoy.
                 </p>
 
                 <div class="home-hero-actions">
