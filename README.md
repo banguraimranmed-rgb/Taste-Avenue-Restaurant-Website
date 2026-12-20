@@ -3,6 +3,9 @@
 **Project:** Taste Avenue — Restaurant Website  
 **Module:** DCOMP 204 Web Design  
 **Assignment:** Design, Development and Deployment of a Responsive Interactive Web Solution
+**Class** DIT 1102
+**group** 6
+**Student Names** mohamed ibrahim bangura, sulaiman caro kabba, samuel sesay, sahr james, fredrick freeman.
 
 ## Project identity
 This project continues the user's existing Taste Avenue restaurant website. The supplied desktop screenshots are the visual reference. The design retains its forest-green navigation/footer, warm cream backgrounds, gold accents, elegant headings and restaurant photography.
